@@ -43,7 +43,8 @@ async function sb(method, table, { query = '', body, prefer } = {}) {
     method,
     headers: {
       apikey: SUPABASE_KEY,
-      Authorization: `Bearer ${SUPABASE_KEY}`,
+      // Legacy JWT keys (eyJ...) go in Authorization too; new sb_secret_ keys must NOT
+      ...(SUPABASE_KEY.startsWith('eyJ') ? { Authorization: `Bearer ${SUPABASE_KEY}` } : {}),
       'Content-Type': 'application/json',
       Prefer: prefer || 'return=representation'
     },
