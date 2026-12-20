@@ -28,6 +28,8 @@ const VALID_SIZES = new Set(['S', 'M', 'L', 'XL', 'XXL']);
 const PAID_STATES = ['PAID', 'SHIPPED', 'DELIVERED'];
 
 app.use(cors());
+// Photo uploads send base64 JSON, so allow a bigger body on this route only
+app.use('/api/admin/upload', express.json({ limit: '8mb' }));
 // Keep raw body for Cashfree webhook signature check
 app.use(express.json({ verify: (req, res, buf) => { req.rawBody = buf.toString('utf8'); } }));
 // Flat project: serve only the pages and image files (never server.js / env / seed)
@@ -43,8 +45,7 @@ async function sb(method, table, { query = '', body, prefer } = {}) {
     method,
     headers: {
       apikey: SUPABASE_KEY,
-      // Legacy JWT keys (eyJ...) go in Authorization too; new sb_secret_ keys must NOT
-      ...(SUPABASE_KEY.startsWith('eyJ') ? { Authorization: `Bearer ${SUPABASE_KEY}` } : {}),
+      Authorization: `Bearer ${SUPABASE_KEY}`,
       'Content-Type': 'application/json',
       Prefer: prefer || 'return=representation'
     },
@@ -89,6 +90,26 @@ async function seedIfEmpty() {
     await upsert('products', seed.products.map((p, i) => ({ id: p.id, position: i, data: p })));
     console.log(`Seeded ${seed.products.length} products into Supabase`);
   }
+}
+
+// ---------- Supabase Storage (permanent product photos) ----------
+const IMAGE_BUCKET = 'product-images';
+async function ensureImageBucket() {
+  if (!SUPABASE_URL || !SUPABASE_KEY) return;
+  const res = await fetch(`${SUPABASE_URL}/storage/v1/bucket`, {
+    method: 'POST',
+    headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id: IMAGE_BUCKET, name: IMAGE_BUCKET, public: true })
+  });
+  if (!res.ok) {
+    const t = await res.text();
+    if (!/already exists|Duplicate/i.test(t)) console.error('Image bucket setup failed:', t);
+  }
+}
+function isValidImageRef(v) {
+  const s = String(v || '').trim();
+  if (!s) return false;
+  return /^\/[A-Za-z0-9_-]+\.(?:png|jpe?g|webp|gif|svg)$/i.test(s) || (/^https?:\/\//i.test(s) && isSafeHttpUrl(s));
 }
 
 // ---------- helpers ----------
@@ -366,6 +387,27 @@ app.post('/api/admin/products', requireAdmin, asyncRoute(async (req, res) => {
   res.status(201).json({ product: newProd });
 }));
 
+// Upload a photo (base64) -> Supabase Storage -> returns permanent public URL
+app.post('/api/admin/upload', requireAdmin, asyncRoute(async (req, res) => {
+  const { data, contentType } = req.body || {};
+  const types = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
+  const ext = types[contentType];
+  if (!ext || typeof data !== 'string' || !data) return res.status(400).json({ error: 'Send a JPG, PNG or WebP photo.' });
+  const buf = Buffer.from(data.replace(/^data:[^,]+,/, ''), 'base64');
+  if (!buf.length || buf.length > 6 * 1024 * 1024) return res.status(400).json({ error: 'Photo must be under 6 MB.' });
+  const name = `p_${Date.now().toString(36)}_${crypto.randomBytes(3).toString('hex')}.${ext}`;
+  const up = await fetch(`${SUPABASE_URL}/storage/v1/object/${IMAGE_BUCKET}/${name}`, {
+    method: 'POST',
+    headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, 'Content-Type': contentType, 'x-upsert': 'true' },
+    body: buf
+  });
+  if (!up.ok) {
+    console.error('Upload failed:', await up.text());
+    return res.status(500).json({ error: 'Photo upload failed. Check Supabase storage.' });
+  }
+  res.json({ url: `${SUPABASE_URL}/storage/v1/object/public/${IMAGE_BUCKET}/${name}` });
+}));
+
 app.put('/api/admin/products/:id', requireAdmin, asyncRoute(async (req, res) => {
   const products = await getProducts();
   const prod = products.find(p => p.id === req.params.id);
@@ -375,6 +417,14 @@ app.put('/api/admin/products/:id', requireAdmin, asyncRoute(async (req, res) => 
   if (typeof req.body.tag === 'string' && req.body.tag.trim()) prod.tag = clean(req.body.tag, 30);
   if (typeof req.body.description === 'string' && req.body.description.trim()) prod.description = clean(req.body.description, 600);
   if (VALID_STOCK.has(req.body.stockStatus)) prod.stockStatus = req.body.stockStatus;
+  if (req.body.image !== undefined) {
+    if (!isValidImageRef(req.body.image)) return res.status(400).json({ error: 'Invalid photo link' });
+    prod.image = String(req.body.image).trim();
+  }
+  if (req.body.cutout !== undefined) {
+    if (!isValidImageRef(req.body.cutout)) return res.status(400).json({ error: 'Invalid cutout link' });
+    prod.cutout = String(req.body.cutout).trim();
+  }
   await saveProduct(prod);
   res.json({ product: prod });
 }));
@@ -391,6 +441,7 @@ app.delete('/api/admin/products/:id', requireAdmin, asyncRoute(async (req, res) 
 
 app.get('/admin', (req, res) => res.sendFile(path.join(__dirname, 'admin.html')));
 
+ensureImageBucket().catch(err => console.error('Bucket check failed:', err.message));
 seedIfEmpty()
   .catch(err => console.error('Seed check failed (is the Supabase SQL run?):', err.message))
   .finally(() => {
