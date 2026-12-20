@@ -1,0 +1,129 @@
+{
+  "settings": {
+    "brandName": "AESTOW",
+    "subWordmark": "ORIGINALS",
+    "heroSkyColor": "#146185",
+    "musicEnabled": false,
+    "spotifyRawUrl": "",
+    "spotifyEmbedUrl": "",
+    "carouselIds": ["butterfly", "figures", "swords", "neon", "moth", "chrome"]
+  },
+  "products": [
+    {
+      "id": "butterfly",
+      "title": "Butterfly Oversized Tshirt",
+      "subtitle": "280 GSM Heavyweight Cotton",
+      "price": 2300,
+      "category": ["all", "men", "women"],
+      "tag": "Bestseller",
+      "stockStatus": "IN_STOCK",
+      "image": "/tee_butterfly_card.jpg",
+      "cutout": "/tee_butterfly_cutout.png",
+      "description": "Heavyweight 280 GSM jet-black cotton tee featuring a high-definition electric blue butterfly graphic across the chest. Dropped shoulders and relaxed boxy drape."
+    },
+    {
+      "id": "figures",
+      "title": "Ethereal Twin Oversized Tshirt",
+      "subtitle": "280 GSM Heavyweight Cotton",
+      "price": 2300,
+      "category": ["all", "men", "women"],
+      "tag": "Drop 04",
+      "stockStatus": "IN_STOCK",
+      "image": "/tee_figures_card.jpg",
+      "cutout": "/tee_figures_cutout.png",
+      "description": "Motion-blurred twin silhouette screenprint on garment-dyed black cotton. Designed for clean layered streetwear fits."
+    },
+    {
+      "id": "swords",
+      "title": "Cyber Swords Oversized Tshirt",
+      "subtitle": "280 GSM Heavyweight Cotton",
+      "price": 2300,
+      "category": ["all", "men"],
+      "tag": "Limited",
+      "stockStatus": "LOW_STOCK",
+      "image": "/tee_swords_card.jpg",
+      "cutout": "/tee_swords_cutout.png",
+      "description": "Five glowing icy cyan blade prints with crackle-ink highlight finish. Thick ribbed collar built to hold structure wash after wash."
+    },
+    {
+      "id": "neon",
+      "title": "Acid Flame Oversized Tshirt",
+      "subtitle": "280 GSM Heavyweight Cotton",
+      "price": 2450,
+      "category": ["all", "men"],
+      "tag": "Drop 04",
+      "stockStatus": "IN_STOCK",
+      "image": "/tee_neon_card.jpg",
+      "cutout": "/tee_neon_cutout.png",
+      "description": "High-contrast acid neon green Y2K cyber-flame distressed artwork printed with soft-touch plastisol ink on matte black jersey."
+    },
+    {
+      "id": "moth",
+      "title": "Luna Moth Oversized Tshirt",
+      "subtitle": "280 GSM Heavyweight Cotton",
+      "price": 2300,
+      "category": ["all", "women"],
+      "tag": "New",
+      "stockStatus": "IN_STOCK",
+      "image": "/tee_moth_card.jpg",
+      "cutout": "/tee_moth_cutout.png",
+      "description": "Soft-glow white luna moth wing print on breathable combed heavyweight cotton. Tailored unisex oversized cut."
+    },
+    {
+      "id": "chrome",
+      "title": "Chrome Gothic Oversized Tshirt",
+      "subtitle": "280 GSM Heavyweight Cotton",
+      "price": 2499,
+      "category": ["all", "men", "women"],
+      "tag": "Originals",
+      "stockStatus": "IN_STOCK",
+      "image": "/tee_chrome_card.jpg",
+      "cutout": "/tee_chrome_cutout.png",
+      "description": "Metallic silver-white distressed gothic emblem centered across a structured oversized boxy silhouette."
+    }
+  ],
+  "orders": [
+    {
+      "id": "aestow_173470112",
+      "status": "DELIVERED",
+      "totalINR": 2300,
+      "items": [{ "id": "butterfly", "title": "Butterfly Oversized Tshirt", "size": "L", "qty": 1, "price": 2300 }],
+      "customer": { "name": "Arjun Nair", "email": "arjun@example.com", "phone": "9876543210" },
+      "trackingId": "DTDC8841209IN",
+      "trackingUrl": "https://www.dtdc.in/tracking.asp",
+      "createdAt": "2026-12-18T10:15:00.000Z",
+      "shippedAt": "2026-12-19T08:00:00.000Z",
+      "deliveredAt": "2026-12-20T14:20:00.000Z"
+    },
+    {
+      "id": "aestow_173470245",
+      "status": "SHIPPED",
+      "totalINR": 2300,
+      "items": [{ "id": "moth", "title": "Luna Moth Oversized Tshirt", "size": "M", "qty": 1, "price": 2300 }],
+      "customer": { "name": "Fathima K", "email": "fathima@example.com", "phone": "9876501234" },
+      "trackingId": "DLV4410982IN",
+      "trackingUrl": "https://www.delhivery.com/",
+      "createdAt": "2026-12-19T12:40:00.000Z",
+      "shippedAt": "2026-12-20T09:10:00.000Z"
+    },
+    {
+      "id": "aestow_173470390",
+      "status": "PAID",
+      "totalINR": 2499,
+      "items": [{ "id": "chrome", "title": "Chrome Gothic Oversized Tshirt", "size": "XL", "qty": 1, "price": 2499 }],
+      "customer": { "name": "Rohan Menon", "email": "rohan@example.com", "phone": "9845011223" },
+      "trackingId": "",
+      "trackingUrl": "",
+      "createdAt": "2026-12-20T07:55:00.000Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "notif_1",
+      "orderId": "aestow_173470390",
+      "message": "New Cashfree order from Rohan Menon — ₹2,499",
+      "read": false,
+      "createdAt": "2026-12-20T07:55:00.000Z"
+    }
+  ]
+}

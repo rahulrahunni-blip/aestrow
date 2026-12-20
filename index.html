@@ -1,0 +1,2329 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AESTOW — ORIGINALS | Streetwear Drop</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --hero-teal: #1d6475;
+      --hero-deep: #0b2d36;
+      --accent-red: #ff1e1e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #000000;
+      color: #ffffff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Archivo Black', 'Syne', sans-serif;
+    }
+
+    .font-syne {
+      font-family: 'Syne', sans-serif;
+    }
+
+    /* Hero atmospheric teal-to-black gradient matching the video */
+    .hero-bg {
+      background:
+        radial-gradient(ellipse 95% 58% at 50% 10%, rgba(30, 148, 200, 0.78) 0%, rgba(18, 92, 130, 0.5) 44%, rgba(0, 0, 0, 0) 82%),
+        linear-gradient(180deg, #15749e 0%, #0d4b6a 24%, #062133 52%, #000000 80%, #000000 100%);
+    }
+
+    /* Seamless edge fade for the angel + mountains centerpiece */
+    .angel-mask {
+      -webkit-mask-image: radial-gradient(ellipse 72% 84% at 50% 58%, black 52%, transparent 98%);
+      mask-image: radial-gradient(ellipse 72% 84% at 50% 58%, black 52%, transparent 98%);
+    }
+
+    /* Distressed bold red ORIGINALS typography */
+    .originals-text {
+      font-family: 'Archivo Black', sans-serif;
+      color: #ff1414;
+      letter-spacing: -0.04em;
+      text-shadow: 0 0 38px rgba(255, 20, 20, 0.42), 0 0 12px rgba(255, 0, 0, 0.35);
+      filter: contrast(1.1);
+    }
+
+    /* Giant hero wordmark */
+    .hero-headline {
+      font-family: 'Archivo Black', sans-serif;
+      letter-spacing: -0.025em;
+      line-height: 0.9;
+      text-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Nav underline indicator */
+    .nav-indicator {
+      position: absolute;
+      bottom: -4px;
+      height: 2px;
+      background-color: #ffffff;
+      border-radius: 9999px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), width 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+
+    /* True 3D Inward-Facing Cylinder Carousel (exact Framer/Figma ring geometry) */
+    .orbit-stage {
+      perspective: 760px;
+      perspective-origin: 50% 50%;
+      touch-action: pan-y;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .orbit-stage.is-dragging {
+      cursor: grabbing;
+    }
+    .orbit-ring {
+      position: relative;
+      width: 100%;
+      height: 225px;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    /* Subtle 3D volumetric horizon glow underneath the rotating ring */
+    .orbit-stage::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -6px;
+      width: 82%;
+      max-width: 980px;
+      height: 64px;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.22) 0%, rgba(14, 116, 144, 0.08) 45%, rgba(0, 0, 0, 0) 75%);
+      pointer-events: none;
+      filter: blur(18px);
+      z-index: 1;
+    }
+    @media (min-width: 640px) {
+      .orbit-ring {
+        height: 265px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .orbit-ring {
+        height: 305px;
+      }
+    }
+    .hero-tee-3d {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 205px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      will-change: transform, opacity;
+      transition: filter 0.2s ease;
+    }
+    @media (min-width: 640px) {
+      .hero-tee-3d {
+        width: 280px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .hero-tee-3d {
+        width: 325px;
+      }
+    }
+    .hero-tee-3d:hover {
+      filter: drop-shadow(0 18px 28px rgba(56, 189, 248, 0.4));
+    }
+    .hero-tee-3d img {
+      pointer-events: none;
+      -webkit-user-drag: none;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    /* Subtle floating keyframe for angel/clouds aura */
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.35; transform: scale(1); }
+      50% { opacity: 0.58; transform: scale(1.06); }
+    }
+
+    .aura-glow {
+      animation: pulseGlow 6s ease-in-out infinite;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050505;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2b2b2b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4b4b4b;
+    }
+
+    /* Product card hover */
+    .product-card img {
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .product-card:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Side preview cards in hero */
+    .side-card-left {
+      transform: perspective(900px) rotateY(22deg) rotateZ(-8deg);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+    .side-card-left:hover {
+      transform: perspective(900px) rotateY(6deg) rotateZ(-2deg) scale(1.05);
+      opacity: 1;
+    }
+    .side-card-right {
+      transform: perspective(900px) rotateY(-22deg) rotateZ(8deg);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+    .side-card-right:hover {
+      transform: perspective(900px) rotateY(-6deg) rotateZ(2deg) scale(1.05);
+      opacity: 1;
+    }
+
+    /* --- Top-to-Bottom Cinematic Page Entrance Animations --- */
+    @keyframes dropInDown {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, -56px, 0) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+    @keyframes dropInSoft {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, -34px, 0);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+    @keyframes riseReveal {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 42px, 0) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    .enter-nav {
+      animation: dropInSoft 1.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .enter-title {
+      animation: dropInDown 1.55s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+    }
+    .enter-cta {
+      animation: dropInSoft 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.36s both;
+    }
+    .enter-tees {
+      animation: dropInDown 1.75s cubic-bezier(0.16, 1, 0.3, 1) 0.50s both;
+    }
+    .enter-angel {
+      animation: riseReveal 1.95s cubic-bezier(0.16, 1, 0.3, 1) 0.62s both;
+    }
+
+    /* --- Drifting Volumetric Clouds (matching video atmosphere) --- */
+    @keyframes driftRight {
+      0% { transform: translate3d(-12%, 0, 0); }
+      50% { transform: translate3d(10%, -8px, 0); }
+      100% { transform: translate3d(-12%, 0, 0); }
+    }
+    @keyframes driftLeft {
+      0% { transform: translate3d(14%, 0, 0); }
+      50% { transform: translate3d(-12%, 6px, 0); }
+      100% { transform: translate3d(14%, 0, 0); }
+    }
+    .cloud-bank {
+      position: absolute;
+      pointer-events: none;
+      border-radius: 9999px;
+      filter: blur(26px);
+      will-change: transform;
+    }
+    .cloud-puff-left {
+      left: -8%;
+      bottom: 22%;
+      width: 44vw;
+      max-width: 520px;
+      height: 150px;
+      background:
+        radial-gradient(ellipse 60% 70% at 35% 55%, rgba(235, 246, 255, 0.72) 0%, rgba(186, 224, 245, 0.28) 48%, rgba(0, 0, 0, 0) 78%),
+        radial-gradient(ellipse 48% 58% at 68% 48%, rgba(255, 255, 255, 0.62) 0%, rgba(180, 215, 235, 0.18) 55%, rgba(0, 0, 0, 0) 80%);
+      animation: driftRight 18s ease-in-out infinite;
+    }
+    .cloud-puff-right {
+      right: -8%;
+      bottom: 26%;
+      width: 40vw;
+      max-width: 480px;
+      height: 140px;
+      background:
+        radial-gradient(ellipse 58% 68% at 62% 52%, rgba(235, 246, 255, 0.68) 0%, rgba(180, 220, 240, 0.24) 48%, rgba(0, 0, 0, 0) 78%),
+        radial-gradient(ellipse 44% 52% at 30% 60%, rgba(255, 255, 255, 0.52) 0%, rgba(175, 210, 230, 0.15) 55%, rgba(0, 0, 0, 0) 80%);
+      animation: driftLeft 21s ease-in-out infinite;
+    }
+    .cloud-puff-mid {
+      left: 50%;
+      bottom: 14%;
+      width: 72vw;
+      max-width: 860px;
+      height: 120px;
+      margin-left: -36vw;
+      background:
+        radial-gradient(ellipse 50% 65% at 50% 60%, rgba(220, 240, 255, 0.38) 0%, rgba(145, 200, 230, 0.14) 52%, rgba(0, 0, 0, 0) 82%);
+      animation: driftRight 26s ease-in-out infinite reverse;
+    }
+    @media (min-width: 1200px) {
+      .cloud-puff-mid {
+        margin-left: -430px;
+      }
+    }
+
+    /* --- Editorial Film Grain Texture Overlay on Angel Statue --- */
+    .angel-grain {
+      position: relative;
+    }
+    /* Alpha-masked grain: applies STRICTLY to the angel cutout pixels, ZERO spread onto the sky */
+    .angel-pixel-grain {
+      filter: url(#angel-only-grain) contrast(1.06) saturate(0.86);
+    }
+    /* Smooth scroll-driven cloud parting wrappers */
+    .cloud-part-left, .cloud-part-right, .cloud-part-mid {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+  </style>
+</head>
+<body class="bg-black text-white antialiased selection:bg-white selection:text-black">
+
+  <!-- Sticky Navigation Bar -->
+    <!-- SVG Alpha-Locked Grain Filter (grain stays STRICTLY on Angel pixels) -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <defs>
+      <filter id="angel-only-grain" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" seed="7" result="noise"/>
+        <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+        <feComponentTransfer in="grayNoise" result="softNoise">
+          <feFuncA type="linear" slope="0.22"/>
+        </feComponentTransfer>
+        <feComposite in="softNoise" in2="SourceAlpha" operator="in" result="clippedNoise"/>
+        <feBlend in="SourceGraphic" in2="clippedNoise" mode="overlay"/>
+      </filter>
+    </defs>
+  </svg>
+  <header class="enter-nav fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-black/55 backdrop-blur-md">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <!-- Brand Brush Logo (SVG) -->
+      <a href="#hero" class="group flex items-center gap-2 focus:outline-none" aria-label="AESTOW Home">
+        <span class="font-display text-lg sm:text-xl tracking-[0.14em] text-white transition-transform duration-300 group-hover:scale-105">AESTOW</span>
+      </a>
+
+      <!-- Center Nav Tabs with Sliding Underline -->
+      <nav class="relative hidden items-center gap-7 sm:flex" id="main-nav">
+        <button type="button" data-category="all" class="nav-tab text-sm font-medium tracking-wide text-white transition-colors hover:text-white">
+          New &amp; Featured
+        </button>
+        <button type="button" data-category="men" class="nav-tab text-sm font-medium tracking-wide text-white/65 transition-colors hover:text-white">
+          Men
+        </button>
+        <button type="button" data-category="women" class="nav-tab text-sm font-medium tracking-wide text-white/65 transition-colors hover:text-white">
+          Women
+        </button>
+        <span id="nav-indicator" class="nav-indicator opacity-0"></span>
+      </nav>
+
+      <!-- Right Controls: Search & Bag -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button type="button" id="track-open-btn" class="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 text-[11px] font-semibold text-white/85 transition hover:border-white hover:bg-white hover:text-black" aria-label="Track Order">
+          <i data-lucide="truck" class="h-3.5 w-3.5"></i>
+          <span class="hidden sm:inline">Track</span>
+        </button>
+        <button type="button" id="search-open-btn" class="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/80 transition hover:border-white/30 hover:bg-white/15 hover:text-white" aria-label="Search products">
+          <i data-lucide="search" class="h-4 w-4"></i>
+        </button>
+        <button type="button" id="cart-open-btn" class="relative flex h-9 items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 text-xs font-semibold tracking-wide text-white transition hover:bg-white hover:text-black" aria-label="Open bag">
+          <i data-lucide="shopping-bag" class="h-3.5 w-3.5"></i>
+          <span class="hidden sm:inline">Bag</span>
+          <span id="cart-badge" class="inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#ff1e1e] px-1 text-[10px] font-bold text-white">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Category Bar -->
+    <div class="flex items-center justify-center gap-6 border-t border-white/10 px-4 py-2 sm:hidden">
+      <button type="button" data-category="all" class="mobile-nav-tab text-xs font-semibold text-white">New &amp; Featured</button>
+      <button type="button" data-category="men" class="mobile-nav-tab text-xs font-medium text-white/60">Men</button>
+      <button type="button" data-category="women" class="mobile-nav-tab text-xs font-medium text-white/60">Women</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-bg relative flex w-full flex-col items-center justify-start overflow-hidden pt-20 sm:pt-24 pb-2">
+
+      <!-- Ambient subtle spotlight aura behind angel -->
+      <div id="hero-bg-aura" class="aura-glow pointer-events-none absolute bottom-20 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-cyan-400/25 blur-[110px] will-change-transform"></div>
+      <div id="hero-sky-layer" class="pointer-events-none absolute inset-0 z-0 opacity-70 will-change-transform" style="background: radial-gradient(ellipse 80% 50% at 50% 18%, rgba(56,189,248,0.34), transparent 72%);"></div>
+
+
+
+      <!-- Hero Headline -->
+      <div id="hero-title-wrap" class="enter-title relative z-10 w-full px-3 text-center will-change-transform">
+        <h1 class="hero-headline select-none text-[clamp(2.65rem,9.6vw,9.2rem)] uppercase text-white tracking-[-0.03em]">
+          AESTOW
+        </h1>
+      </div>
+
+
+
+      <!-- 360° Interactive 3D Rotating T-Shirts Carousel -->
+      <div id="hero-tees-wrap" class="enter-tees relative z-20 mx-auto mt-2 sm:mt-3 w-full will-change-transform">
+        <div id="orbit-stage" class="orbit-stage relative mx-auto w-full overflow-visible">
+          <div id="orbit-ring" class="orbit-ring">
+            <button type="button" data-orbit-id="figures" class="hero-tee-3d group focus:outline-none" aria-label="Ethereal Twin Tee">
+              <img src="/tee_figures_cutout.png" alt="Ethereal Twin Tee" />
+              <div class="pointer-events-none mt-2 flex flex-col items-center rounded-xl border border-white/25 bg-black/90 px-3 py-1.5 text-center opacity-0 shadow-2xl backdrop-blur-md transition-all duration-200 translate-y-1 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100">
+                <span class="whitespace-nowrap text-[10px] font-bold tracking-wide text-white">Ethereal Twin</span>
+                <span class="mt-0.5 inline-flex items-center gap-1 text-[9px] font-semibold text-cyan-300">
+                  <i data-lucide="mouse-pointer-click" class="h-2.5 w-2.5"></i>
+                  <span>₹2300 • View</span>
+                </span>
+              </div>
+            </button>
+            <button type="button" data-orbit-id="butterfly" class="hero-tee-3d group focus:outline-none" aria-label="Blue Butterfly Tee">
+              <img src="/tee_butterfly_cutout.png" alt="Blue Butterfly Tee" />
+              <div class="pointer-events-none mt-2 flex flex-col items-center rounded-xl border border-white/25 bg-black/90 px-3 py-1.5 text-center opacity-0 shadow-2xl backdrop-blur-md transition-all duration-200 translate-y-1 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100">
+                <span class="whitespace-nowrap text-[10px] font-bold tracking-wide text-white">Blue Butterfly</span>
+                <span class="mt-0.5 inline-flex items-center gap-1 text-[9px] font-semibold text-cyan-300">
+                  <i data-lucide="mouse-pointer-click" class="h-2.5 w-2.5"></i>
+                  <span>₹2300 • View</span>
+                </span>
+              </div>
+            </button>
+            <button type="button" data-orbit-id="swords" class="hero-tee-3d group focus:outline-none" aria-label="Cyber Swords Tee">
+              <img src="/tee_swords_cutout.png" alt="Cyber Swords Tee" />
+              <div class="pointer-events-none mt-2 flex flex-col items-center rounded-xl border border-white/25 bg-black/90 px-3 py-1.5 text-center opacity-0 shadow-2xl backdrop-blur-md transition-all duration-200 translate-y-1 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100">
+                <span class="whitespace-nowrap text-[10px] font-bold tracking-wide text-white">Cyber Swords</span>
+                <span class="mt-0.5 inline-flex items-center gap-1 text-[9px] font-semibold text-cyan-300">
+                  <i data-lucide="mouse-pointer-click" class="h-2.5 w-2.5"></i>
+                  <span>₹2300 • View</span>
+                </span>
+              </div>
+            </button>
+            <button type="button" data-orbit-id="chrome" class="hero-tee-3d group focus:outline-none" aria-label="Chrome Gothic Tee">
+              <img src="/tee_chrome_cutout.png" alt="Chrome Gothic Tee" />
+              <div class="pointer-events-none mt-2 flex flex-col items-center rounded-xl border border-white/25 bg-black/90 px-3 py-1.5 text-center opacity-0 shadow-2xl backdrop-blur-md transition-all duration-200 translate-y-1 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100">
+                <span class="whitespace-nowrap text-[10px] font-bold tracking-wide text-white">Chrome Gothic</span>
+                <span class="mt-0.5 inline-flex items-center gap-1 text-[9px] font-semibold text-cyan-300">
+                  <i data-lucide="mouse-pointer-click" class="h-2.5 w-2.5"></i>
+                  <span>₹2499 • View</span>
+                </span>
+              </div>
+            </button>
+            <button type="button" data-orbit-id="moth" class="hero-tee-3d group focus:outline-none" aria-label="Luna Moth Tee">
+              <img src="/tee_moth_cutout.png" alt="Luna Moth Tee" />
+              <div class="pointer-events-none mt-2 flex flex-col items-center rounded-xl border border-white/25 bg-black/90 px-3 py-1.5 text-center opacity-0 shadow-2xl backdrop-blur-md transition-all duration-200 translate-y-1 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100">
+                <span class="whitespace-nowrap text-[10px] font-bold tracking-wide text-white">Luna Moth</span>
+                <span class="mt-0.5 inline-flex items-center gap-1 text-[9px] font-semibold text-cyan-300">
+                  <i data-lucide="mouse-pointer-click" class="h-2.5 w-2.5"></i>
+                  <span>₹2300 • View</span>
+                </span>
+              </div>
+            </button>
+            <button type="button" data-orbit-id="neon" class="hero-tee-3d group focus:outline-none" aria-label="Acid Flame Tee">
+              <img src="/tee_neon_cutout.png" alt="Acid Flame Tee" />
+              <div class="pointer-events-none mt-2 flex flex-col items-center rounded-xl border border-white/25 bg-black/90 px-3 py-1.5 text-center opacity-0 shadow-2xl backdrop-blur-md transition-all duration-200 translate-y-1 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100">
+                <span class="whitespace-nowrap text-[10px] font-bold tracking-wide text-white">Acid Flame</span>
+                <span class="mt-0.5 inline-flex items-center gap-1 text-[9px] font-semibold text-cyan-300">
+                  <i data-lucide="mouse-pointer-click" class="h-2.5 w-2.5"></i>
+                  <span>₹2450 • View</span>
+                </span>
+              </div>
+            </button>
+            <button type="button" data-orbit-id="figures" class="hero-tee-3d group focus:outline-none" aria-label="Ethereal Twin Tee">
+              <img src="/tee_figures_cutout.png" alt="Ethereal Twin Tee" />
+              <div class="pointer-events-none mt-2 flex flex-col items-center rounded-xl border border-white/25 bg-black/90 px-3 py-1.5 text-center opacity-0 shadow-2xl backdrop-blur-md transition-all duration-200 translate-y-1 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100">
+                <span class="whitespace-nowrap text-[10px] font-bold tracking-wide text-white">Ethereal Twin</span>
+                <span class="mt-0.5 inline-flex items-center gap-1 text-[9px] font-semibold text-cyan-300">
+                  <i data-lucide="mouse-pointer-click" class="h-2.5 w-2.5"></i>
+                  <span>₹2300 • View</span>
+                </span>
+              </div>
+            </button>
+            <button type="button" data-orbit-id="butterfly" class="hero-tee-3d group focus:outline-none" aria-label="Blue Butterfly Tee">
+              <img src="/tee_butterfly_cutout.png" alt="Blue Butterfly Tee" />
+              <div class="pointer-events-none mt-2 flex flex-col items-center rounded-xl border border-white/25 bg-black/90 px-3 py-1.5 text-center opacity-0 shadow-2xl backdrop-blur-md transition-all duration-200 translate-y-1 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100">
+                <span class="whitespace-nowrap text-[10px] font-bold tracking-wide text-white">Blue Butterfly</span>
+                <span class="mt-0.5 inline-flex items-center gap-1 text-[9px] font-semibold text-cyan-300">
+                  <i data-lucide="mouse-pointer-click" class="h-2.5 w-2.5"></i>
+                  <span>₹2300 • View</span>
+                </span>
+              </div>
+            </button>
+            <button type="button" data-orbit-id="swords" class="hero-tee-3d group focus:outline-none" aria-label="Cyber Swords Tee">
+              <img src="/tee_swords_cutout.png" alt="Cyber Swords Tee" />
+              <div class="pointer-events-none mt-2 flex flex-col items-center rounded-xl border border-white/25 bg-black/90 px-3 py-1.5 text-center opacity-0 shadow-2xl backdrop-blur-md transition-all duration-200 translate-y-1 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100">
+                <span class="whitespace-nowrap text-[10px] font-bold tracking-wide text-white">Cyber Swords</span>
+                <span class="mt-0.5 inline-flex items-center gap-1 text-[9px] font-semibold text-cyan-300">
+                  <i data-lucide="mouse-pointer-click" class="h-2.5 w-2.5"></i>
+                  <span>₹2300 • View</span>
+                </span>
+              </div>
+            </button>
+            <button type="button" data-orbit-id="chrome" class="hero-tee-3d group focus:outline-none" aria-label="Chrome Gothic Tee">
+              <img src="/tee_chrome_cutout.png" alt="Chrome Gothic Tee" />
+              <div class="pointer-events-none mt-2 flex flex-col items-center rounded-xl border border-white/25 bg-black/90 px-3 py-1.5 text-center opacity-0 shadow-2xl backdrop-blur-md transition-all duration-200 translate-y-1 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100">
+                <span class="whitespace-nowrap text-[10px] font-bold tracking-wide text-white">Chrome Gothic</span>
+                <span class="mt-0.5 inline-flex items-center gap-1 text-[9px] font-semibold text-cyan-300">
+                  <i data-lucide="mouse-pointer-click" class="h-2.5 w-2.5"></i>
+                  <span>₹2499 • View</span>
+                </span>
+              </div>
+            </button>
+            <button type="button" data-orbit-id="moth" class="hero-tee-3d group focus:outline-none" aria-label="Luna Moth Tee">
+              <img src="/tee_moth_cutout.png" alt="Luna Moth Tee" />
+              <div class="pointer-events-none mt-2 flex flex-col items-center rounded-xl border border-white/25 bg-black/90 px-3 py-1.5 text-center opacity-0 shadow-2xl backdrop-blur-md transition-all duration-200 translate-y-1 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100">
+                <span class="whitespace-nowrap text-[10px] font-bold tracking-wide text-white">Luna Moth</span>
+                <span class="mt-0.5 inline-flex items-center gap-1 text-[9px] font-semibold text-cyan-300">
+                  <i data-lucide="mouse-pointer-click" class="h-2.5 w-2.5"></i>
+                  <span>₹2300 • View</span>
+                </span>
+              </div>
+            </button>
+            <button type="button" data-orbit-id="neon" class="hero-tee-3d group focus:outline-none" aria-label="Acid Flame Tee">
+              <img src="/tee_neon_cutout.png" alt="Acid Flame Tee" />
+              <div class="pointer-events-none mt-2 flex flex-col items-center rounded-xl border border-white/25 bg-black/90 px-3 py-1.5 text-center opacity-0 shadow-2xl backdrop-blur-md transition-all duration-200 translate-y-1 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100">
+                <span class="whitespace-nowrap text-[10px] font-bold tracking-wide text-white">Acid Flame</span>
+                <span class="mt-0.5 inline-flex items-center gap-1 text-[9px] font-semibold text-cyan-300">
+                  <i data-lucide="mouse-pointer-click" class="h-2.5 w-2.5"></i>
+                  <span>₹2450 • View</span>
+                </span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Minimal "View" pill button (appears when tapping a rotating tee) -->
+        <div id="orbit-action-bar" class="fixed z-[68] hidden w-fit items-center gap-1.5 rounded-full border border-white/25 bg-black/85 p-1 shadow-2xl backdrop-blur-md" style="left:0;top:0;transform:translate(-50%,0);">
+          <button type="button" id="oab-enter-btn" class="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2 text-xs font-bold tracking-wide text-black transition hover:bg-cyan-300">
+            <span>View</span>
+            <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+          </button>
+          <button type="button" id="oab-close-btn" class="flex h-8 w-8 items-center justify-center rounded-full text-white/70 transition hover:bg-white/15 hover:text-white" aria-label="Close">
+            <i data-lucide="x" class="h-3.5 w-3.5"></i>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- ORIGINALS Red Wordmark + Angel Statue & Mountains Centerpiece -->
+      <div id="hero-angel-wrap" class="enter-angel relative z-10 -mt-8 sm:-mt-14 flex w-full max-w-5xl flex-col items-center justify-center px-2 will-change-transform">
+        <!-- Drifting Volumetric Clouds behind Angel & Mountains -->
+        <div id="hero-clouds" class="pointer-events-none absolute inset-0 z-0 overflow-visible will-change-transform">
+          <!-- Left wispy cloud bank (screen-blended, feathered edge, slides left on scroll) -->
+          <div id="cloud-wrap-left" class="cloud-part-left flex items-center justify-start">
+            <img
+              src="/cloud_puff.png"
+              alt=""
+              aria-hidden="true"
+              class="w-[50%] max-w-[440px] -translate-x-14 -translate-y-6 opacity-70 mix-blend-screen"
+              style="-webkit-mask-image: radial-gradient(ellipse 74% 66% at 50% 50%, black 42%, transparent 96%); mask-image: radial-gradient(ellipse 74% 66% at 50% 50%, black 42%, transparent 96%); animation: driftRight 22s ease-in-out infinite;"
+            />
+          </div>
+          <!-- Right wispy cloud bank (screen-blended, feathered edge, slides right on scroll) -->
+          <div id="cloud-wrap-right" class="cloud-part-right flex items-center justify-end">
+            <img
+              src="/cloud_puff.png"
+              alt=""
+              aria-hidden="true"
+              class="w-[48%] max-w-[420px] translate-x-14 -translate-y-10 -scale-x-100 opacity-65 mix-blend-screen"
+              style="-webkit-mask-image: radial-gradient(ellipse 74% 66% at 50% 50%, black 42%, transparent 96%); mask-image: radial-gradient(ellipse 74% 66% at 50% 50%, black 42%, transparent 96%); animation: driftLeft 24s ease-in-out infinite;"
+            />
+          </div>
+        </div>
+
+        <!-- Bold Red ORIGINALS Text behind angel wings -->
+        <div id="hero-originals-text" class="originals-text pointer-events-none absolute top-[22%] sm:top-[20%] z-0 select-none text-center text-[clamp(2.8rem,8.5vw,7.4rem)] leading-none uppercase will-change-transform">
+          ORIGINALS
+        </div>
+
+        <!-- Angel & Snow-Capped Mountains Artwork with Film Grain -->
+        <div class="angel-grain relative z-10 w-full max-w-4xl">
+          <img
+            src="/hero_angel_cutout.png"
+            alt="Winged angel statue flanked by misty mountains"
+            id="hero-angel-img" class="angel-pixel-grain mx-auto h-auto w-full object-contain will-change-transform"
+          />
+        </div>
+
+        <!-- Bottom black fade seam -->
+        <div class="pointer-events-none absolute bottom-0 left-0 right-0 z-20 h-24 bg-gradient-to-t from-black via-black/80 to-transparent"></div>
+      </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS SECTION -->
+    <section id="featured" class="relative z-20 bg-black pb-20 pt-2 sm:pt-4">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header & Sort -->
+        <div class="mb-8 flex flex-col gap-4 border-b border-white/10 pb-5 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 id="section-title" class="text-3xl font-bold tracking-tight text-white sm:text-4xl">Featured</h2>
+            <p id="section-subtitle" class="mt-1.5 text-sm text-white/55">Heavyweight 280 GSM oversized silhouettes — Drop 04</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- Quick Filter Pills -->
+            <div class="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 p-1">
+              <button type="button" data-filter="all" class="filter-pill rounded-full bg-white px-3 py-1 text-xs font-semibold text-black transition">All</button>
+              <button type="button" data-filter="men" class="filter-pill rounded-full px-3 py-1 text-xs font-medium text-white/65 transition hover:text-white">Men</button>
+              <button type="button" data-filter="women" class="filter-pill rounded-full px-3 py-1 text-xs font-medium text-white/65 transition hover:text-white">Women</button>
+            </div>
+
+            <!-- Sort Select -->
+            <select id="sort-select" class="rounded-full border border-white/15 bg-zinc-950 px-3.5 py-1.5 text-xs font-medium text-white/90 outline-none transition hover:border-white/35 focus:border-white">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="empty-state" class="hidden py-20 text-center">
+          <i data-lucide="shirt" class="mx-auto h-10 w-10 text-white/25"></i>
+          <p class="mt-3 text-base font-medium text-white/75">No drops match your filter.</p>
+          <button type="button" id="reset-filters-btn" class="mt-4 rounded-full border border-white/25 px-5 py-2 text-xs font-semibold text-white transition hover:bg-white hover:text-black">
+            Reset filters
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimal Statement Strip -->
+    <section class="border-y border-white/10 bg-zinc-950/60 py-10">
+      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
+        <div>
+          <p class="font-display text-xl tracking-wide text-white sm:text-2xl">BUILT FOR AESTOW</p>
+          <p class="mt-1 text-xs text-white/50 sm:text-sm">Limited run prints. 100% combed French terry cotton. Worldwide express dispatch.</p>
+        </div>
+        <button type="button" data-quickview="butterfly" class="rounded-full bg-white px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-black transition hover:bg-[#ff1e1e] hover:text-white">
+          Shop Hero Drop
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- DEDICATED FULL PRODUCT DETAIL PAGE VIEW -->
+  <section id="product-detail-page" class="hidden min-h-screen bg-black pt-28 pb-20 sm:pt-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <!-- Back Button -->
+      <button type="button" id="pdp-back-btn" class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white/85 transition hover:border-white hover:bg-white hover:text-black">
+        <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i>
+        <span>Back to Store</span>
+      </button>
+
+      <!-- Main 2-Column Product Layout -->
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
+        <!-- Side Thumbnail Gallery + Main Full View -->
+        <div class="flex flex-col-reverse gap-3 sm:flex-row">
+          <!-- Side Thumbnails -->
+          <div id="pdp-side-thumbs" class="flex flex-row gap-2.5 sm:flex-col sm:w-20 shrink-0">
+            <button type="button" data-pdp-view="studio" class="pdp-thumb-btn h-20 w-20 overflow-hidden rounded-xl border-2 border-white bg-[#f3f3f3] p-1.5 transition">
+              <img id="pdp-thumb-studio" src="" alt="Studio view" class="h-full w-full object-contain" />
+            </button>
+            <button type="button" data-pdp-view="detail" class="pdp-thumb-btn h-20 w-20 overflow-hidden rounded-xl border border-white/15 bg-[#f3f3f3] p-1.5 opacity-75 transition hover:opacity-100">
+              <img id="pdp-thumb-detail" src="" alt="Graphic zoom view" class="h-full w-full scale-150 object-cover" />
+            </button>
+            <button type="button" data-pdp-view="cutout" class="pdp-thumb-btn h-20 w-20 overflow-hidden rounded-xl border border-white/15 bg-gradient-to-b from-[#15749e] to-black p-1.5 opacity-75 transition hover:opacity-100">
+              <img id="pdp-thumb-cutout" src="" alt="Dark full view" class="h-full w-full object-contain" />
+            </button>
+          </div>
+
+          <!-- Main Stage Image -->
+          <div id="pdp-main-stage" class="relative flex flex-1 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#f3f3f3] p-6 sm:p-10 min-h-[340px] sm:min-h-[440px]">
+            <img id="pdp-img" src="" alt="" class="max-h-[420px] w-full object-contain drop-shadow-xl transition duration-300" />
+            <span id="pdp-tag" class="absolute left-4 top-4 rounded-full bg-black px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">Drop 04</span>
+            <button type="button" id="pdp-fullscreen-btn" class="absolute right-4 top-4 inline-flex items-center gap-1 rounded-full bg-black/80 px-3 py-1.5 text-[10px] font-semibold text-white backdrop-blur-sm transition hover:bg-black">
+              <i data-lucide="maximize-2" class="h-3 w-3"></i>
+              <span>Full View</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Product Info & Buy Controls -->
+        <div class="flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-widest text-[#ff1e1e]">AESTOW ORIGINALS</span>
+              <span class="text-white/25">•</span>
+              <span id="pdp-stock-badge" class="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-400">In Stock</span>
+            </div>
+
+            <h1 id="pdp-title" class="mt-2.5 text-3xl font-bold tracking-tight text-white sm:text-4xl"></h1>
+            <p id="pdp-price" class="mt-2 text-2xl font-semibold text-white/95"></p>
+            <p class="mt-1 text-xs text-white/45">Inclusive of all taxes • Free express shipping above ₹1999</p>
+
+            <p id="pdp-desc" class="mt-5 text-sm leading-relaxed text-white/70"></p>
+
+            <!-- Size Selector -->
+            <div class="mt-7">
+              <div class="mb-2.5 flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-white/80">Select Size</span>
+                <span class="text-[11px] text-white/45">Oversized boxy fit</span>
+              </div>
+              <div id="pdp-sizes" class="flex flex-wrap gap-2.5">
+                <button type="button" data-pdp-size="S" class="pdp-size-btn h-11 w-14 rounded-xl border border-white/15 bg-white/5 text-xs font-bold text-white transition hover:border-white">S</button>
+                <button type="button" data-pdp-size="M" class="pdp-size-btn h-11 w-14 rounded-xl border border-white bg-white text-xs font-bold text-black transition">M</button>
+                <button type="button" data-pdp-size="L" class="pdp-size-btn h-11 w-14 rounded-xl border border-white/15 bg-white/5 text-xs font-bold text-white transition hover:border-white">L</button>
+                <button type="button" data-pdp-size="XL" class="pdp-size-btn h-11 w-14 rounded-xl border border-white/15 bg-white/5 text-xs font-bold text-white transition hover:border-white">XL</button>
+                <button type="button" data-pdp-size="XXL" class="pdp-size-btn h-11 w-14 rounded-xl border border-white/15 bg-white/5 text-xs font-bold text-white transition hover:border-white">XXL</button>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+              <button type="button" id="pdp-add-btn" class="flex flex-1 items-center justify-center gap-2 rounded-full bg-white py-3.5 text-sm font-bold text-black transition hover:bg-cyan-300">
+                <i data-lucide="shopping-bag" class="h-4 w-4"></i>
+                <span>Add to Bag</span>
+              </button>
+              <button type="button" id="pdp-buy-btn" class="flex flex-1 items-center justify-center gap-2 rounded-full bg-[#ff1e1e] py-3.5 text-sm font-bold text-white transition hover:bg-red-500">
+                <i data-lucide="zap" class="h-4 w-4"></i>
+                <span>Buy Now</span>
+              </button>
+            </div>
+
+            <!-- Fabric Specs -->
+            <div class="mt-8 grid grid-cols-2 gap-3 border-t border-white/10 pt-6 text-xs">
+              <div class="rounded-xl border border-white/10 bg-zinc-950 p-3">
+                <p class="text-white/45">Fabric Weight</p>
+                <p class="mt-0.5 font-semibold text-white">280 GSM Heavyweight</p>
+              </div>
+              <div class="rounded-xl border border-white/10 bg-zinc-950 p-3">
+                <p class="text-white/45">Material</p>
+                <p class="mt-0.5 font-semibold text-white">100% Combed Cotton</p>
+              </div>
+              <div class="rounded-xl border border-white/10 bg-zinc-950 p-3">
+                <p class="text-white/45">Silhouette</p>
+                <p class="mt-0.5 font-semibold text-white">Drop-Shoulder Boxy</p>
+              </div>
+              <div class="rounded-xl border border-white/10 bg-zinc-950 p-3">
+                <p class="text-white/45">Print Quality</p>
+                <p class="mt-0.5 font-semibold text-white">High-Def Soft Touch</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- More from Drop 04 -->
+      <div class="mt-16 border-t border-white/10 pt-10">
+        <h2 class="mb-6 text-xl font-bold text-white">More from AESTOW Originals</h2>
+        <div id="pdp-related" class="grid grid-cols-2 gap-4 sm:grid-cols-4"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Minimal Footer -->
+  <footer class="bg-black py-12 text-white/60">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 sm:flex-row sm:px-6 lg:px-8">
+      <div class="flex items-center gap-3">
+        <span class="font-display text-sm tracking-widest text-white">AESTOW</span>
+        <span class="text-white/25">|</span>
+        <span class="text-xs font-semibold tracking-widest text-[#ff1e1e]">ORIGINALS</span>
+      </div>
+      <div class="flex items-center gap-6 text-xs">
+        <button type="button" data-category="all" class="footer-link transition hover:text-white">New &amp; Featured</button>
+        <button type="button" data-category="men" class="footer-link transition hover:text-white">Men</button>
+        <button type="button" data-category="women" class="footer-link transition hover:text-white">Women</button>
+      </div>
+      <p class="text-xs text-white/40">&copy; 2026 AESTOW Originals. Interactive Demo.</p>
+    </div>
+  </footer>
+
+  <!-- Quick-View Product Modal -->
+  <div id="product-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 p-4 backdrop-blur-md">
+    <div class="relative grid w-full max-w-3xl grid-cols-1 overflow-hidden rounded-2xl border border-white/15 bg-zinc-950 shadow-2xl md:grid-cols-2">
+      <button type="button" id="modal-close-btn" class="absolute right-3.5 top-3.5 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white transition hover:bg-white hover:text-black" aria-label="Close modal">
+        <i data-lucide="x" class="h-4 w-4"></i>
+      </button>
+
+      <!-- Image Side -->
+      <div class="flex items-center justify-center bg-[#f3f3f3] p-6">
+        <img id="modal-img" src="" alt="" class="max-h-80 w-full object-contain" />
+      </div>
+
+      <!-- Details Side -->
+      <div class="flex flex-col justify-between p-6 sm:p-8">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="modal-tag" class="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-cyan-300">New Drop</span>
+            <span class="rounded-full border border-[#ff1e1e]/40 bg-[#ff1e1e]/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#ff4d4d]">Originals</span>
+          </div>
+
+          <h3 id="modal-title" class="mt-3 text-2xl font-bold text-white"></h3>
+          <p id="modal-price" class="mt-1.5 text-lg font-semibold text-white/90"></p>
+          <p id="modal-desc" class="mt-4 text-sm leading-relaxed text-white/60"></p>
+
+          <!-- Size Selector -->
+          <div class="mt-6">
+            <div class="mb-2 flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-white/75">Select Size</span>
+              <span class="text-[11px] text-white/45">Oversized boxy fit</span>
+            </div>
+            <div id="modal-sizes" class="flex flex-wrap gap-2">
+              <button type="button" data-size="S" class="size-btn h-9 w-11 rounded-lg border border-white/15 bg-white/5 text-xs font-semibold text-white transition hover:border-white">S</button>
+              <button type="button" data-size="M" class="size-btn h-9 w-11 rounded-lg border border-white bg-white text-xs font-semibold text-black transition">M</button>
+              <button type="button" data-size="L" class="size-btn h-9 w-11 rounded-lg border border-white/15 bg-white/5 text-xs font-semibold text-white transition hover:border-white">L</button>
+              <button type="button" data-size="XL" class="size-btn h-9 w-11 rounded-lg border border-white/15 bg-white/5 text-xs font-semibold text-white transition hover:border-white">XL</button>
+              <button type="button" data-size="XXL" class="size-btn h-9 w-11 rounded-lg border border-white/15 bg-white/5 text-xs font-semibold text-white transition hover:border-white">XXL</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-7 flex flex-col gap-2.5">
+          <button type="button" id="modal-add-btn" class="flex w-full items-center justify-center gap-2 rounded-full bg-white py-3 text-sm font-bold text-black transition hover:bg-cyan-300">
+            <i data-lucide="shopping-bag" class="h-4 w-4"></i>
+            <span>Add to Bag</span>
+          </button>
+          <p class="text-center text-[11px] text-white/40">280 GSM Cotton • Pre-shrunk • Free express shipping above ₹1999</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div id="cart-drawer-overlay" class="fixed inset-0 z-[80] hidden bg-black/70 backdrop-blur-sm">
+    <aside id="cart-drawer" class="absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-white/15 bg-zinc-950 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 px-6 py-5">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shopping-bag" class="h-4 w-4 text-white"></i>
+          <h3 class="text-base font-bold text-white">Your Bag</h3>
+          <span id="drawer-count" class="rounded-full bg-white/10 px-2 py-0.5 text-xs font-semibold text-white/80">0</span>
+        </div>
+        <button type="button" id="cart-close-btn" class="flex h-8 w-8 items-center justify-center rounded-full text-white/70 transition hover:bg-white/10 hover:text-white" aria-label="Close bag">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+
+      <!-- Items Container -->
+      <div id="cart-items" class="flex-1 overflow-y-auto px-6 py-5">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Footer Totals -->
+      <div class="border-t border-white/10 bg-black/60 px-6 py-5">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-white/60">Subtotal</span>
+          <span id="cart-subtotal" class="text-base font-bold text-white">₹0.00</span>
+        </div>
+        <p class="mt-1 text-xs text-white/40">Delivery address &amp; payment on the next step.</p>
+        <button type="button" id="checkout-btn" class="mt-4 w-full rounded-full bg-white py-3 text-sm font-bold text-black transition hover:bg-[#ff1e1e] hover:text-white disabled:cursor-not-allowed disabled:opacity-40">
+          Checkout Now
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Checkout Details Modal -->
+  <div id="co-overlay" class="fixed inset-0 z-[90] hidden items-end justify-center bg-black/80 backdrop-blur-sm sm:items-center">
+    <div class="max-h-[92vh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-white/15 bg-zinc-950 p-5 shadow-2xl sm:rounded-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">Delivery Details</h3>
+        <button type="button" id="co-close" class="flex h-8 w-8 items-center justify-center rounded-full text-white/70 hover:bg-white/10" aria-label="Close">✕</button>
+      </div>
+      <div class="mt-4 grid gap-3">
+        <input id="co-name" autocomplete="name" placeholder="Full name" class="w-full rounded-xl border border-white/15 bg-white/5 px-3 py-3 text-sm text-white placeholder-white/40 outline-none focus:border-white" />
+        <input id="co-email" type="email" autocomplete="email" placeholder="Email" class="w-full rounded-xl border border-white/15 bg-white/5 px-3 py-3 text-sm text-white placeholder-white/40 outline-none focus:border-white" />
+        <input id="co-phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Phone (10 digits)" class="w-full rounded-xl border border-white/15 bg-white/5 px-3 py-3 text-sm text-white placeholder-white/40 outline-none focus:border-white" />
+        <textarea id="co-address" rows="2" autocomplete="street-address" placeholder="Full address (house, street, area)" class="w-full rounded-xl border border-white/15 bg-white/5 px-3 py-3 text-sm text-white placeholder-white/40 outline-none focus:border-white"></textarea>
+        <div class="grid grid-cols-2 gap-3">
+          <input id="co-city" autocomplete="address-level2" placeholder="City" class="w-full rounded-xl border border-white/15 bg-white/5 px-3 py-3 text-sm text-white placeholder-white/40 outline-none focus:border-white" />
+          <input id="co-pin" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="Pincode" class="w-full rounded-xl border border-white/15 bg-white/5 px-3 py-3 text-sm text-white placeholder-white/40 outline-none focus:border-white" />
+        </div>
+      </div>
+      <p id="co-error" class="mt-3 hidden text-xs text-[#ff6b6b]"></p>
+      <button type="button" id="co-pay" class="mt-4 w-full rounded-full bg-white py-3 text-sm font-bold text-black transition hover:bg-[#ff1e1e] hover:text-white disabled:opacity-40">Pay Securely</button>
+      <p class="mt-2 text-center text-[11px] text-white/40">Secure payment by Cashfree (UPI, cards, netbanking)</p>
+    </div>
+  </div>
+
+  <!-- Search Overlay -->
+  <div id="search-overlay" class="fixed inset-0 z-[75] hidden items-start justify-center bg-black/80 px-4 pt-24 backdrop-blur-md">
+    <div class="w-full max-w-xl rounded-2xl border border-white/15 bg-zinc-950 p-5 shadow-2xl">
+      <div class="flex items-center gap-3 border-b border-white/15 pb-3">
+        <i data-lucide="search" class="h-5 w-5 text-white/50"></i>
+        <input id="search-input" type="text" placeholder="Search Butterfly, Swords, Moth, Gothic..." class="w-full bg-transparent text-base text-white placeholder-white/40 outline-none" />
+        <button type="button" id="search-close-btn" class="rounded-full p-1 text-white/60 hover:bg-white/10 hover:text-white" aria-label="Close search">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+      <div id="search-results" class="mt-4 grid max-h-80 gap-2 overflow-y-auto">
+        <!-- Live results -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 z-[90] -translate-x-1/2 translate-y-4 opacity-0 transition-all duration-300">
+    <div class="flex items-center gap-2.5 rounded-full border border-white/20 bg-zinc-900 px-5 py-2.5 text-xs font-semibold text-white shadow-2xl">
+      <i data-lucide="check-circle-2" class="h-4 w-4 text-emerald-400"></i>
+      <span id="toast-message">Added to bag</span>
+    </div>
+  </div>
+
+
+  <!-- Built-in AESTOW Ambient Streetwear Soundtrack Icon (tap to play preview) -->
+  <button type="button" id="music-icon-badge" class="fixed bottom-4 right-4 z-[65] flex h-11 cursor-grab items-center gap-2 rounded-full border border-white/20 bg-black/80 px-3.5 text-white/85 shadow-2xl backdrop-blur-md select-none touch-none transition-colors hover:border-cyan-400 hover:text-cyan-300 active:cursor-grabbing" title="Tap to play/pause • Drag to move anywhere">
+    <i id="music-icon-glyph" data-lucide="music" class="h-4 w-4"></i>
+    <span id="music-icon-label" class="text-[11px] font-semibold tracking-wider uppercase hidden sm:inline">Play</span>
+    <span id="music-status-dot" class="h-2 w-2 rounded-full bg-white/40"></span>
+  </button>
+
+
+  <!-- Full View Image Lightbox -->
+  <div id="fullview-modal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-black/92 p-4 backdrop-blur-md">
+    <button type="button" id="fullview-close-btn" class="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white hover:text-black" aria-label="Close full view">
+      <i data-lucide="x" class="h-5 w-5"></i>
+    </button>
+    <img id="fullview-img" src="" alt="Full View" class="max-h-[88vh] max-w-[92vw] rounded-2xl object-contain shadow-2xl" />
+  </div>
+
+  <!-- Customer Order Tracking Modal -->
+  <div id="track-modal" class="fixed inset-0 z-[88] hidden items-center justify-center bg-black/80 p-4 backdrop-blur-md">
+    <div class="relative w-full max-w-md rounded-2xl border border-white/15 bg-zinc-950 p-6 shadow-2xl">
+      <button type="button" id="track-close-btn" class="absolute right-3.5 top-3.5 flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white/75 hover:bg-white hover:text-black" aria-label="Close">
+        <i data-lucide="x" class="h-4 w-4"></i>
+      </button>
+      <div class="flex items-center gap-2.5">
+        <div class="flex h-9 w-9 items-center justify-center rounded-full bg-cyan-500/20 text-cyan-300">
+          <i data-lucide="truck" class="h-4 w-4"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-white">Track Your Order</h3>
+          <p class="text-[11px] text-white/50">Enter your Order ID to view delivery status &amp; tracking link</p>
+        </div>
+      </div>
+
+      <form id="track-form" class="mt-4 flex gap-2">
+        <input id="track-input" type="text" placeholder="e.g. aestow_173470112" class="flex-1 rounded-xl border border-white/15 bg-black px-3.5 py-2 text-xs text-white placeholder-white/35 outline-none focus:border-cyan-400" />
+        <button type="submit" class="rounded-xl bg-white px-4 py-2 text-xs font-bold text-black hover:bg-cyan-300">Track</button>
+      </form>
+      <p class="mt-2 text-[10px] text-white/40">Demo IDs: <code class="text-white/70">aestow_173470112</code> • <code class="text-white/70">aestow_173470245</code></p>
+
+      <div id="track-result" class="mt-4 hidden rounded-xl border border-white/10 bg-black/60 p-4 text-xs"></div>
+    </div>
+  </div>
+
+  <script>
+    // Product Catalog matching the video's exact streetwear drop aesthetic
+    const PRODUCTS = [
+      {
+        id: 'butterfly',
+        title: 'Butterfly Oversized Tshirt',
+        subtitle: 'Butterfly Oversized Tshirt',
+        price: 2300,
+        category: ['all', 'men', 'women'],
+        tag: 'Bestseller',
+        image: '/tee_butterfly_card.jpg',
+        cutout: '/tee_butterfly_cutout.png',
+        description: 'Heavyweight 280 GSM jet-black cotton tee featuring a high-definition electric blue butterfly graphic across the chest. Dropped shoulders and relaxed boxy drape.'
+      },
+      {
+        id: 'figures',
+        title: 'Ethereal Twin Oversized Tshirt',
+        subtitle: 'Oversized Graphic Tshirt',
+        price: 2300,
+        category: ['all', 'men', 'women'],
+        tag: 'New Arrival',
+        image: '/tee_figures_card.jpg',
+        cutout: '/tee_figures_cutout.png',
+        description: 'Motion-blurred twin silhouette screenprint on garment-dyed black cotton. Designed for clean layered streetwear fits.'
+      },
+      {
+        id: 'swords',
+        title: 'Cyber Swords Oversized Tshirt',
+        subtitle: 'Oversized Graphic Tshirt',
+        price: 2300,
+        category: ['all', 'men'],
+        tag: 'Limited',
+        image: '/tee_swords_card.jpg',
+        cutout: '/tee_swords_cutout.png',
+        description: 'Five glowing icy cyan blade prints with crackle-ink highlight finish. Thick ribbed collar built to hold structure wash after wash.'
+      },
+      {
+        id: 'neon',
+        title: 'Acid Flame Oversized Tshirt',
+        subtitle: 'Oversized Graphic Tshirt',
+        price: 2450,
+        category: ['all', 'men'],
+        tag: 'Drop 04',
+        image: '/tee_neon_card.jpg',
+        cutout: '/tee_neon_cutout.png',
+        description: 'High-contrast acid neon green Y2K cyber-flame distressed artwork printed with soft-touch plastisol ink on matte black jersey.'
+      },
+      {
+        id: 'moth',
+        title: 'Luna Moth Oversized Tshirt',
+        subtitle: 'Oversized Graphic Tshirt',
+        price: 2300,
+        category: ['all', 'women'],
+        tag: 'New Arrival',
+        image: '/tee_moth_card.jpg',
+        cutout: '/tee_moth_cutout.png',
+        description: 'Soft-glow white luna moth wing print on breathable combed heavyweight cotton. Tailored unisex oversized cut.'
+      },
+      {
+        id: 'chrome',
+        title: 'Chrome Gothic Oversized Tshirt',
+        subtitle: 'Oversized Graphic Tshirt',
+        price: 2499,
+        category: ['all', 'men', 'women'],
+        tag: 'Originals',
+        image: '/tee_chrome_card.jpg',
+        cutout: '/tee_chrome_cutout.png',
+        description: 'Metallic silver-white distressed gothic emblem centered across a structured oversized boxy silhouette.'
+      }
+    ];
+
+    // App State
+    let state = {
+      activeCategory: 'all',
+      sortBy: 'featured',
+      searchQuery: '',
+      wishlist: new Set(),
+      cart: [], // { id, size, qty }
+      modalProductId: null,
+      modalSize: 'M'
+    };
+
+    // Safely hydrate state from localStorage
+    try {
+      const savedCart = localStorage.getItem('fearless_cart');
+      const savedWish = localStorage.getItem('fearless_wishlist');
+      if (savedCart) state.cart = JSON.parse(savedCart);
+      if (savedWish) state.wishlist = new Set(JSON.parse(savedWish));
+    } catch (e) {}
+
+    function persistState() {
+      try {
+        localStorage.setItem('fearless_cart', JSON.stringify(state.cart));
+        localStorage.setItem('fearless_wishlist', JSON.stringify(Array.from(state.wishlist)));
+      } catch (e) {}
+    }
+
+    function formatINR(num) {
+      return `MRP : ₹${num.toFixed(2)}`;
+    }
+
+    // Toast feedback
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-4');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-4');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    // Sliding Nav Underline Indicator
+    const navTabs = document.querySelectorAll('.nav-tab');
+    const indicator = document.getElementById('nav-indicator');
+
+    function moveIndicator(targetEl) {
+      if (!targetEl || !indicator) return;
+      const navRect = document.getElementById('main-nav').getBoundingClientRect();
+      const rect = targetEl.getBoundingClientRect();
+      indicator.style.width = `${rect.width}px`;
+      indicator.style.transform = `translateX(${rect.left - navRect.left}px)`;
+      indicator.style.opacity = '1';
+    }
+
+    function syncActiveNav() {
+      let activeBtn = null;
+      navTabs.forEach(btn => {
+        const isActive = btn.dataset.category === state.activeCategory;
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('text-white/65', !isActive);
+        if (isActive) activeBtn = btn;
+      });
+      moveIndicator(activeBtn);
+
+      document.querySelectorAll('.mobile-nav-tab').forEach(btn => {
+        const isActive = btn.dataset.category === state.activeCategory;
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('font-semibold', isActive);
+        btn.classList.toggle('text-white/60', !isActive);
+      });
+
+      document.querySelectorAll('.filter-pill').forEach(pill => {
+        const isActive = pill.dataset.filter === state.activeCategory;
+        pill.className = isActive
+          ? 'filter-pill rounded-full bg-white px-3 py-1 text-xs font-semibold text-black transition'
+          : 'filter-pill rounded-full px-3 py-1 text-xs font-medium text-white/65 transition hover:text-white';
+      });
+
+      const titles = {
+        all: 'Featured',
+        men: "Men's Originals",
+        women: "Women's Originals"
+      };
+      document.getElementById('section-title').textContent = titles[state.activeCategory] || 'Featured';
+    }
+
+    document.querySelector('a[href="#hero"]').addEventListener('click', () => { if (!pdpEl.classList.contains('hidden')) closeProductPage(); });
+    navTabs.forEach(btn => {
+      btn.addEventListener('mouseenter', () => moveIndicator(btn));
+      btn.addEventListener('click', () => {
+        if (!pdpEl.classList.contains('hidden')) closeProductPage();
+        state.activeCategory = btn.dataset.category;
+        syncActiveNav();
+        renderProducts();
+        document.getElementById('featured').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    document.getElementById('main-nav').addEventListener('mouseleave', () => {
+      const active = Array.from(navTabs).find(b => b.dataset.category === state.activeCategory);
+      moveIndicator(active);
+    });
+
+    document.querySelectorAll('.mobile-nav-tab, .footer-link').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!pdpEl.classList.contains('hidden')) closeProductPage();
+        state.activeCategory = btn.dataset.category;
+        syncActiveNav();
+        renderProducts();
+        document.getElementById('featured').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    document.querySelectorAll('.filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        state.activeCategory = pill.dataset.filter;
+        syncActiveNav();
+        renderProducts();
+      });
+    });
+
+    document.getElementById('sort-select').addEventListener('change', (e) => {
+      state.sortBy = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById('reset-filters-btn').addEventListener('click', () => {
+      state.activeCategory = 'all';
+      state.searchQuery = '';
+      state.sortBy = 'featured';
+      document.getElementById('sort-select').value = 'featured';
+      syncActiveNav();
+      renderProducts();
+    });
+
+    // Render Product Grid
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const empty = document.getElementById('empty-state');
+
+      let items = PRODUCTS.filter(p => p.category.includes(state.activeCategory));
+      if (state.searchQuery.trim()) {
+        const q = state.searchQuery.toLowerCase();
+        items = items.filter(p => p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q));
+      }
+
+      if (state.sortBy === 'price-asc') items.sort((a, b) => a.price - b.price);
+      if (state.sortBy === 'price-desc') items.sort((a, b) => b.price - a.price);
+
+      if (items.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = items.map(p => {
+        const wished = state.wishlist.has(p.id);
+        return `
+          <article class="product-card group flex flex-col">
+            <div class="relative aspect-square w-full overflow-hidden rounded-sm bg-[#f3f3f3]">
+              <button type="button" data-quickview="${p.id}" class="block h-full w-full p-5 focus:outline-none">
+                <img src="${p.image}" alt="${p.title}" class="h-full w-full object-contain" />
+              </button>
+
+              <!-- Tag badge -->
+              <span class="pointer-events-none absolute left-3 top-3 rounded-full bg-black/85 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
+                ${p.tag}
+              </span>
+
+              <!-- Wishlist button -->
+              <button type="button" data-wish="${p.id}" class="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-black shadow-sm transition hover:scale-110" aria-label="Save to wishlist">
+                <i data-lucide="heart" class="h-4 w-4 ${wished ? 'fill-[#ff1e1e] text-[#ff1e1e]' : 'text-black/70'}"></i>
+              </button>
+
+              <!-- Quick add bar -->
+              <button type="button" data-quickadd="${p.id}" class="absolute bottom-3 left-3 right-3 flex translate-y-2 items-center justify-center gap-1.5 rounded-full bg-black py-2 text-xs font-semibold text-white opacity-0 shadow-lg transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 hover:bg-[#ff1e1e]">
+                <i data-lucide="plus" class="h-3.5 w-3.5"></i>
+                <span>Quick Add (M)</span>
+              </button>
+            </div>
+
+            <div class="mt-3.5 flex items-start justify-between gap-3">
+              <div>
+                <button type="button" data-quickview="${p.id}" class="text-left text-base font-bold text-white transition hover:text-cyan-300">
+                  ${p.title}
+                </button>
+                <p class="mt-0.5 text-xs text-white/55">${p.subtitle}</p>
+                <p class="mt-1.5 text-sm font-semibold tracking-wide text-white">${formatINR(p.price)}</p>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Event delegation for products & hero quickview
+    document.addEventListener('click', (e) => {
+      const qvBtn = e.target.closest('[data-quickview]');
+      if (qvBtn) {
+        openModal(qvBtn.dataset.quickview);
+        return;
+      }
+
+      const qaBtn = e.target.closest('[data-quickadd]');
+      if (qaBtn) {
+        addToCart(qaBtn.dataset.quickadd, 'M');
+        return;
+      }
+
+      const wishBtn = e.target.closest('[data-wish]');
+      if (wishBtn) {
+        const id = wishBtn.dataset.wish;
+        if (state.wishlist.has(id)) {
+          state.wishlist.delete(id);
+          showToast('Removed from wishlist');
+        } else {
+          state.wishlist.add(id);
+          showToast('Saved to wishlist');
+        }
+        persistState();
+        renderProducts();
+      }
+    });
+
+    // Quick-View Modal
+    const modal = document.getElementById('product-modal');
+    const mainStoreEl = document.querySelector('main');
+    const pdpEl = document.getElementById('product-detail-page');
+
+    function syncPdpSizes() {
+      document.querySelectorAll('.pdp-size-btn').forEach(btn => {
+        const active = btn.dataset.pdpSize === state.modalSize;
+        btn.className = active
+          ? 'pdp-size-btn h-11 w-14 rounded-xl border border-white bg-white text-xs font-bold text-black transition'
+          : 'pdp-size-btn h-11 w-14 rounded-xl border border-white/15 bg-white/5 text-xs font-bold text-white transition hover:border-white';
+      });
+    }
+
+    function openProductPage(productId) {
+      const p = PRODUCTS.find(x => x.id === productId);
+      if (!p) return;
+      state.modalProductId = p.id;
+      state.modalSize = 'M';
+      document.getElementById('pdp-img').src = p.image;
+      document.getElementById('pdp-img').alt = p.title;
+      document.getElementById('pdp-tag').textContent = p.tag;
+      document.getElementById('pdp-title').textContent = p.title;
+      document.getElementById('pdp-price').textContent = formatINR(p.price);
+      document.getElementById('pdp-desc').textContent = p.description;
+      syncPdpSizes();
+
+      const related = PRODUCTS.filter(x => x.id !== p.id).slice(0, 4);
+      document.getElementById('pdp-related').innerHTML = related.map(r => `
+        <button type="button" data-quickview="${r.id}" class="group text-left">
+          <div class="aspect-square overflow-hidden rounded-xl bg-[#f3f3f3] p-3">
+            <img src="${r.image}" alt="${r.title}" class="h-full w-full object-contain transition duration-300 group-hover:scale-105" />
+          </div>
+          <p class="mt-2 truncate text-xs font-bold text-white">${r.title}</p>
+          <p class="text-[11px] text-white/55">${formatINR(r.price)}</p>
+        </button>
+      `).join('');
+
+      mainStoreEl.classList.add('hidden');
+      mainStoreEl.style.display = 'none';
+      pdpEl.classList.remove('hidden');
+      pdpEl.style.display = 'block';
+      window.scrollTo(0, 0);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeProductPage() {
+      pdpEl.classList.add('hidden');
+      pdpEl.style.display = 'none';
+      mainStoreEl.classList.remove('hidden');
+      mainStoreEl.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openModal(productId) {
+      openProductPage(productId);
+    }
+
+    document.getElementById('pdp-back-btn').addEventListener('click', closeProductPage);
+    document.querySelectorAll('.pdp-size-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.modalSize = btn.dataset.pdpSize;
+        syncPdpSizes();
+      });
+    });
+    document.getElementById('pdp-add-btn').addEventListener('click', () => {
+      if (!state.modalProductId) return;
+      addToCart(state.modalProductId, state.modalSize);
+      openCart();
+    });
+    document.getElementById('pdp-buy-btn').addEventListener('click', () => {
+      if (!state.modalProductId) return;
+      addToCart(state.modalProductId, state.modalSize);
+      openCart();
+      showToast('Ready for Cashfree Checkout!');
+    });
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function syncModalSizes() {
+      document.querySelectorAll('.size-btn').forEach(btn => {
+        const active = btn.dataset.size === state.modalSize;
+        btn.className = active
+          ? 'size-btn h-9 w-11 rounded-lg border border-white bg-white text-xs font-semibold text-black transition'
+          : 'size-btn h-9 w-11 rounded-lg border border-white/15 bg-white/5 text-xs font-semibold text-white transition hover:border-white';
+      });
+    }
+
+    document.querySelectorAll('.size-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.modalSize = btn.dataset.size;
+        syncModalSizes();
+      });
+    });
+
+    document.getElementById('modal-add-btn').addEventListener('click', () => {
+      if (!state.modalProductId) return;
+      addToCart(state.modalProductId, state.modalSize);
+      closeModal();
+      openCart();
+    });
+
+    document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    // Cart Management
+    function addToCart(id, size) {
+      const existing = state.cart.find(item => item.id === id && item.size === size);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id, size, qty: 1 });
+      }
+      persistState();
+      renderCart();
+      const prod = PRODUCTS.find(p => p.id === id);
+      showToast(`Added ${prod ? prod.title : 'item'} (${size})`);
+    }
+
+    function updateQty(index, delta) {
+      if (!state.cart[index]) return;
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) {
+        state.cart.splice(index, 1);
+      }
+      persistState();
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalItems = state.cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cart-badge').textContent = totalItems;
+      document.getElementById('drawer-count').textContent = totalItems;
+
+      const container = document.getElementById('cart-items');
+      const checkoutBtn = document.getElementById('checkout-btn');
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="flex h-full flex-col items-center justify-center text-center py-12">
+            <i data-lucide="shopping-bag" class="h-10 w-10 text-white/20"></i>
+            <p class="mt-3 text-sm font-medium text-white/70">Your bag is empty</p>
+            <p class="mt-1 text-xs text-white/40">Explore the AESTOW Originals drop.</p>
+          </div>
+        `;
+        document.getElementById('cart-subtotal').textContent = '₹0.00';
+        checkoutBtn.disabled = true;
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      checkoutBtn.disabled = false;
+      let subtotal = 0;
+      container.innerHTML = state.cart.map((item, idx) => {
+        const p = PRODUCTS.find(x => x.id === item.id);
+        if (!p) return '';
+        subtotal += p.price * item.qty;
+        return `
+          <div class="mb-4 flex gap-3.5 rounded-xl border border-white/10 bg-white/5 p-3">
+            <img src="${p.image}" alt="${p.title}" class="h-20 w-20 rounded-lg bg-[#f3f3f3] object-contain p-1.5" />
+            <div class="flex flex-1 flex-col justify-between">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h4 class="text-sm font-semibold text-white">${p.title}</h4>
+                  <p class="text-xs text-white/50">Size: ${item.size}</p>
+                </div>
+                <button type="button" data-remove="${idx}" class="text-white/40 hover:text-[#ff4d4d]" aria-label="Remove item">
+                  <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+                </button>
+              </div>
+              <div class="mt-2 flex items-center justify-between">
+                <div class="flex items-center gap-2 rounded-full border border-white/15 bg-black/50 px-2 py-0.5">
+                  <button type="button" data-dec="${idx}" class="px-1 text-xs text-white/75 hover:text-white">-</button>
+                  <span class="min-w-[14px] text-center text-xs font-semibold text-white">${item.qty}</span>
+                  <button type="button" data-inc="${idx}" class="px-1 text-xs text-white/75 hover:text-white">+</button>
+                </div>
+                <span class="text-xs font-bold text-white">₹${(p.price * item.qty).toFixed(2)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cart-subtotal').textContent = `₹${subtotal.toFixed(2)}`;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.getElementById('cart-items').addEventListener('click', (e) => {
+      const dec = e.target.closest('[data-dec]');
+      if (dec) { updateQty(Number(dec.dataset.dec), -1); return; }
+      const inc = e.target.closest('[data-inc]');
+      if (inc) { updateQty(Number(inc.dataset.inc), 1); return; }
+      const rem = e.target.closest('[data-remove]');
+      if (rem) { updateQty(Number(rem.dataset.remove), -999); }
+    });
+
+    const cartOverlay = document.getElementById('cart-drawer-overlay');
+    function openCart() {
+      cartOverlay.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeCart() {
+      cartOverlay.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('cart-open-btn').addEventListener('click', openCart);
+    document.getElementById('cart-close-btn').addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', (e) => { if (e.target === cartOverlay) closeCart(); });
+
+    const coOverlay = document.getElementById('co-overlay');
+    function coShow(show) {
+      coOverlay.classList.toggle('hidden', !show);
+      coOverlay.classList.toggle('flex', show);
+    }
+    function coError(msg) {
+      const el = document.getElementById('co-error');
+      el.textContent = msg || '';
+      el.classList.toggle('hidden', !msg);
+    }
+    document.getElementById('checkout-btn').addEventListener('click', () => {
+      if (!state.cart.length) return;
+      closeCart();
+      coError('');
+      coShow(true);
+    });
+    document.getElementById('co-close').addEventListener('click', () => coShow(false));
+    document.getElementById('co-pay').addEventListener('click', async () => {
+      const v = id => document.getElementById(id).value.trim();
+      const customer = { name: v('co-name'), email: v('co-email'), phone: v('co-phone'), address: v('co-address'), city: v('co-city'), pincode: v('co-pin') };
+      const btn = document.getElementById('co-pay');
+      btn.disabled = true; btn.textContent = 'Please wait...'; coError('');
+      try {
+        const res = await fetch('/api/create-order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ items: state.cart.map(i => ({ id: i.id, size: i.size, qty: i.qty })), customer })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Could not start payment');
+        try { localStorage.setItem('aestow_last_order', data.orderId); } catch (e) {}
+        const cf = Cashfree({ mode: data.cashfreeMode === 'production' ? 'production' : 'sandbox' });
+        cf.checkout({ paymentSessionId: data.paymentSessionId, redirectTarget: '_self' });
+      } catch (err) {
+        coError(err.message);
+        btn.disabled = false; btn.textContent = 'Pay Securely';
+      }
+    });
+
+    // Search Overlay
+    const searchOverlay = document.getElementById('search-overlay');
+    const searchInput = document.getElementById('search-input');
+    const searchResults = document.getElementById('search-results');
+
+    function renderSearchResults(q) {
+      const term = q.trim().toLowerCase();
+      const matches = PRODUCTS.filter(p =>
+        !term || p.title.toLowerCase().includes(term) || p.description.toLowerCase().includes(term)
+      );
+      if (matches.length === 0) {
+        searchResults.innerHTML = `<p class="py-6 text-center text-xs text-white/50">No pieces found for "${term}"</p>`;
+        return;
+      }
+      searchResults.innerHTML = matches.map(p => `
+        <button type="button" data-search-pick="${p.id}" class="flex items-center gap-3 rounded-xl border border-white/5 bg-white/5 p-2.5 text-left transition hover:border-white/25 hover:bg-white/10">
+          <img src="${p.image}" alt="${p.title}" class="h-12 w-12 rounded-lg bg-[#f3f3f3] object-contain p-1" />
+          <div class="flex-1">
+            <p class="text-sm font-semibold text-white">${p.title}</p>
+            <p class="text-xs text-white/55">${formatINR(p.price)}</p>
+          </div>
+          <i data-lucide="arrow-up-right" class="h-4 w-4 text-white/40"></i>
+        </button>
+      `).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.getElementById('search-open-btn').addEventListener('click', () => {
+      searchOverlay.classList.remove('hidden');
+      searchOverlay.classList.add('flex');
+      renderSearchResults(searchInput.value);
+      setTimeout(() => searchInput.focus(), 50);
+    });
+
+    function closeSearch() {
+      searchOverlay.classList.add('hidden');
+      searchOverlay.classList.remove('flex');
+    }
+
+    document.getElementById('search-close-btn').addEventListener('click', closeSearch);
+    searchOverlay.addEventListener('click', (e) => { if (e.target === searchOverlay) closeSearch(); });
+    searchInput.addEventListener('input', (e) => renderSearchResults(e.target.value));
+    searchResults.addEventListener('click', (e) => {
+      const pick = e.target.closest('[data-search-pick]');
+      if (pick) {
+        closeSearch();
+        openModal(pick.dataset.searchPick);
+      }
+    });
+
+    // Subtle Scroll-Linked Parallax (matching the Framer scroll feel)
+    const heroTitle = document.getElementById('hero-title-wrap');
+    const heroTees = document.getElementById('hero-tees-wrap');
+    const heroAngel = document.getElementById('hero-angel-wrap');
+
+    let lastScrollY = window.scrollY;
+    let pointerTiltX = 0;
+    let pointerTiltY = 0;
+    const orbitRingEl = document.getElementById('orbit-ring');
+
+    // Interactive mouse 3D camera tilt across the hero stage
+    const heroSection = document.getElementById('hero');
+    heroSection.addEventListener('pointermove', (e) => {
+      if (orbitDragging) return;
+      const rect = heroSection.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2; // -1 to 1
+      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      pointerTiltY = nx * 4.5;
+      pointerTiltX = -ny * 5.0;
+      if (orbitRingEl) {
+        orbitRingEl.style.transform = `rotateX(${pointerTiltX.toFixed(2)}deg) rotateY(${pointerTiltY.toFixed(2)}deg)`;
+      }
+    });
+    heroSection.addEventListener('pointerleave', () => {
+      pointerTiltX = 0;
+      pointerTiltY = 0;
+      if (orbitRingEl) {
+        orbitRingEl.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      }
+    });
+
+    const heroSkyLayer = document.getElementById('hero-sky-layer');
+    const heroBgAura = document.getElementById('hero-bg-aura');
+    const heroOriginalsText = document.getElementById('hero-originals-text');
+    const heroAngelImg = document.getElementById('hero-angel-img');
+    let smoothScrollY = window.scrollY;
+    let targetScrollY = window.scrollY;
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      const dy = y - lastScrollY;
+      lastScrollY = y;
+      targetScrollY = y;
+      if (y < window.innerHeight * 1.4 && Math.abs(dy) < 120) {
+        orbitVelocity -= dy * 0.018;
+      }
+    }, { passive: true });
+
+    // Silky 60fps lerped scroll parallax for Angel statue, ORIGINALS text & sky background
+    function animateHeroParallax() {
+      smoothScrollY += (targetScrollY - smoothScrollY) * 0.10;
+      const y = smoothScrollY;
+      const maxH = Math.max(window.innerHeight, 700);
+      const p = Math.min(1.2, Math.max(0, y / maxH)); // 0 at top -> 1 scrolled past hero
+
+      if (p < 1.3) {
+        // Sky background drifts down slowly & expands for deep horizon feel
+        if (heroSkyLayer) {
+          heroSkyLayer.style.transform = `translate3d(0, ${(y * 0.34).toFixed(1)}px, 0) scale(${(1 + p * 0.18).toFixed(3)})`;
+          heroSkyLayer.style.opacity = Math.max(0.15, 0.72 - p * 0.5).toFixed(3);
+        }
+        if (heroBgAura) {
+          heroBgAura.style.transform = `translate3d(-50%, ${(-y * 0.12).toFixed(1)}px, 0) scale(${(1 + p * 0.35).toFixed(3)})`;
+        }
+        // Headline drifts away slightly
+        if (heroTitle) {
+          heroTitle.style.transform = `translate3d(0, ${(y * 0.24).toFixed(1)}px, 0)`;
+          heroTitle.style.opacity = Math.max(0.25, 1 - p * 0.7).toFixed(3);
+        }
+        // 3D Carousel depth push
+        if (heroTees) {
+          heroTees.style.transform = `translate3d(0, ${(y * 0.11).toFixed(1)}px, 0) scale(${Math.max(0.90, 1 - p * 0.09).toFixed(3)})`;
+        }
+        // Red ORIGINALS drifts upward slower & intensifies glow
+        if (heroOriginalsText) {
+          heroOriginalsText.style.transform = `translate3d(0, ${(-y * 0.16).toFixed(1)}px, 0) scale(${(1 + p * 0.14).toFixed(3)})`;
+          heroOriginalsText.style.textShadow = `0 0 ${Math.round(32 + p * 34)}px rgba(255, 20, 20, ${(0.42 + p * 0.3).toFixed(2)})`;
+        }
+        // Angel & mountains lift smoothly forward over the background
+        if (heroAngel) {
+          heroAngel.style.transform = `translate3d(0, ${(-y * 0.22).toFixed(1)}px, 0)`;
+        }
+        if (heroAngelImg) {
+          heroAngelImg.style.transform = `scale(${(1 + p * 0.12).toFixed(3)})`;
+        }
+        const cloudWrapLeft = document.getElementById('cloud-wrap-left');
+        const cloudWrapRight = document.getElementById('cloud-wrap-right');
+        if (cloudWrapLeft) {
+          cloudWrapLeft.style.transform = `translate3d(${(-p * 340).toFixed(1)}px, ${(-p * 18).toFixed(1)}px, 0) scale(${(1 + p * 0.28).toFixed(3)})`;
+          cloudWrapLeft.style.opacity = Math.max(0.18, 1 - p * 0.65).toFixed(3);
+        }
+        if (cloudWrapRight) {
+          cloudWrapRight.style.transform = `translate3d(${(p * 340).toFixed(1)}px, ${(-p * 18).toFixed(1)}px, 0) scale(${(1 + p * 0.28).toFixed(3)})`;
+          cloudWrapRight.style.opacity = Math.max(0.18, 1 - p * 0.65).toFixed(3);
+        }
+      }
+      requestAnimationFrame(animateHeroParallax);
+    }
+    requestAnimationFrame(animateHeroParallax);
+
+    // Close overlays on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeCart();
+        closeSearch();
+      }
+    });
+
+    // Init on load
+    window.addEventListener('resize', () => {
+      const active = Array.from(navTabs).find(b => b.dataset.category === state.activeCategory);
+      moveIndicator(active);
+    });
+
+    // --- 360° 3D Orbit T-Shirt Carousel ---
+    const orbitStage = document.getElementById('orbit-stage');
+    const orbitItems = Array.from(document.querySelectorAll('.hero-tee-3d'));
+    const orbitCount = orbitItems.length;
+    let orbitAngle = 0; // degrees
+    let selectedOrbitEl = null;
+    let selectedOrbitTeeId = null;
+    let orbitVelocity = 0;
+    let orbitAutoSpin = true;
+    let orbitHoverPaused = false;
+    let orbitDragging = false;
+    let orbitStartX = 0;
+    let orbitLastX = 0;
+    let orbitDragDistance = 0;
+    let orbitRafId = null;
+
+    function getOrbitRadius() {
+      const w = orbitStage ? orbitStage.clientWidth : window.innerWidth;
+      if (w < 480) return 420;
+      if (w < 768) return 640;
+      if (w < 1200) return 860;
+      return 960;
+    }
+
+    function layoutOrbit() {
+      const radius = getOrbitRadius();
+      const stepDeg = 360 / orbitCount;
+      // Slight camera offset inside the ring so center shirts sit nicely sized & side shirts flare dramatically in true perspective
+      const camPull = radius * 0.42;
+
+      orbitItems.forEach((el, i) => {
+        const angleDeg = orbitAngle + i * stepDeg;
+        // Normalize angle to [-180, 180]
+        let norm = ((angleDeg % 360) + 540) % 360 - 180;
+        const absNorm = Math.abs(norm);
+
+        // Inside-cylinder rotation around Y-axis:
+        // At 0°: straight ahead on the far back wall of the cylinder (translateZ(-radius))
+        // At ±70°..±95°: curving sharply forward along left/right edges toward the viewer (HUGE perspective scale & natural inward angle!)
+        // Beyond ±108°: passes behind the camera plane -> hide cleanly so nothing overlaps the back wall
+        const visible = absNorm < 108;
+        const fade = absNorm > 86 ? Math.max(0, 1 - (absNorm - 86) / 22) : 1;
+
+        // Normalized curve depth: 0 at dead center back wall, 1 at side foreground edges
+        const sideFactor = Math.min(1, absNorm / 90);
+        // Subtle natural 3D bank/roll as shirts whip around the left & right edges
+        const bankZ = (norm / 90) * 3.5;
+        const microTiltX = -sideFactor * 4;
+        const liftY = -sideFactor * 6;
+        // Dynamic lighting: center tees crisp & luminous, side edge tees pick up moody 3D rim contrast & deeper shadow
+        const brightness = 0.94 + Math.sin((1 - sideFactor) * Math.PI * 0.5) * 0.14;
+        const contrast = 1 + sideFactor * 0.08;
+        const shadowX = Math.round((-norm / 90) * 28);
+        const shadowY = Math.round(12 + sideFactor * 16);
+        const shadowBlur = Math.round(16 + sideFactor * 22);
+        const isSelected = (selectedOrbitEl === el);
+        const zoomScale = isSelected ? 1.18 : 1.0;
+
+        el.style.transform = `translate(-50%, -50%) translateZ(${camPull.toFixed(1)}px) rotateY(${angleDeg.toFixed(2)}deg) translateZ(-${radius}px) translateY(${liftY.toFixed(1)}px) rotateX(${microTiltX.toFixed(2)}deg) rotateZ(${bankZ.toFixed(2)}deg) scale(${zoomScale})`;
+        el.style.opacity = visible ? fade.toFixed(3) : '0';
+        el.style.pointerEvents = visible && fade > 0.25 ? 'auto' : 'none';
+        el.style.zIndex = isSelected ? 95 : Math.round(10 + absNorm);
+        el.style.filter = `brightness(${(isSelected ? brightness + 0.08 : brightness).toFixed(2)}) contrast(${contrast.toFixed(2)}) drop-shadow(${shadowX}px ${shadowY}px ${shadowBlur}px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 ${isSelected ? 34 : Math.round(16 + sideFactor * 12)}px rgba(21, 148, 200, ${isSelected ? '0.88' : (0.36 + sideFactor * 0.20).toFixed(2)}))`;
+      });
+    }
+
+    function tickOrbit() {
+      if (!orbitDragging) {
+        if (Math.abs(orbitVelocity) > 0.02) {
+          orbitAngle += orbitVelocity;
+          orbitVelocity *= 0.94;
+        } else if (orbitAutoSpin && !orbitHoverPaused) {
+          orbitAngle -= 0.16; // smooth true 3D cylinder spin
+        }
+      }
+      layoutOrbit();
+      positionOrbitChoice();
+      orbitRafId = requestAnimationFrame(tickOrbit);
+    }
+
+    // Bulletproof 2D hit-test + drag-to-spin for rotating 3D tees (works 100% on mobile WebView & desktop!)
+    let lastOpenTs = 0;
+
+    const orbitActionBar = document.getElementById('orbit-action-bar');
+
+    function positionOrbitChoice() {
+      if (!selectedOrbitEl || orbitActionBar.classList.contains('hidden')) return;
+      const op = parseFloat(selectedOrbitEl.style.opacity || '1');
+      if (op < 0.25) {
+        orbitActionBar.style.opacity = '0';
+        orbitActionBar.style.pointerEvents = 'none';
+        return;
+      }
+      const img = selectedOrbitEl.querySelector('img') || selectedOrbitEl;
+      const r = img.getBoundingClientRect();
+      const cx = Math.max(60, Math.min(window.innerWidth - 60, r.left + r.width / 2));
+      const topY = Math.max(72, Math.min(window.innerHeight - 64, r.bottom + 8));
+      orbitActionBar.style.left = `${cx.toFixed(1)}px`;
+      orbitActionBar.style.top = `${topY.toFixed(1)}px`;
+      orbitActionBar.style.opacity = '1';
+      orbitActionBar.style.pointerEvents = 'auto';
+    }
+
+    function showOrbitChoice(id, el) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      selectedOrbitTeeId = id;
+      selectedOrbitEl = el || orbitItems.find(x => x.dataset.orbitId === id) || null;
+      // Do NOT stop rotation — keeps smoothly spinning while tracking the View pill right beneath the shirt!
+      orbitHoverPaused = false;
+      orbitActionBar.classList.remove('hidden');
+      orbitActionBar.classList.add('flex');
+      positionOrbitChoice();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function hideOrbitChoice() {
+      selectedOrbitTeeId = null;
+      selectedOrbitEl = null;
+      orbitHoverPaused = false;
+      orbitActionBar.classList.add('hidden');
+      orbitActionBar.classList.remove('flex');
+    }
+
+    document.getElementById('oab-enter-btn').addEventListener('click', () => {
+      if (!selectedOrbitTeeId) return;
+      const targetId = selectedOrbitTeeId;
+      hideOrbitChoice();
+      openProductPage(targetId);
+    });
+
+    document.getElementById('oab-close-btn').addEventListener('click', hideOrbitChoice);
+
+    function triggerOpenTee(id, el) {
+      const now = Date.now();
+      if (!id || now - lastOpenTs < 220) return;
+      lastOpenTs = now;
+      showOrbitChoice(id, el);
+    }
+
+    function findTeeAtPoint(clientX, clientY) {
+      let bestEl = null;
+      let bestDist = Infinity;
+      orbitItems.forEach(el => {
+        if (parseFloat(el.style.opacity || '1') < 0.25) return;
+        const img = el.querySelector('img') || el;
+        const r = img.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) return;
+        if (clientX >= r.left - 8 && clientX <= r.right + 8 && clientY >= r.top - 8 && clientY <= r.bottom + 8) {
+          const cx = r.left + r.width / 2;
+          const cy = r.top + r.height / 2;
+          const d = Math.hypot(clientX - cx, clientY - cy);
+          if (d < bestDist) {
+            bestDist = d;
+            bestEl = el;
+          }
+        }
+      });
+      return bestEl;
+    }
+
+    orbitStage.addEventListener('pointerdown', (e) => {
+      orbitDragging = true;
+      orbitStartX = e.clientX;
+      orbitLastX = e.clientX;
+      orbitDragDistance = 0;
+      orbitVelocity = 0;
+      orbitStage.classList.add('is-dragging');
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!orbitDragging) return;
+      const dx = e.clientX - orbitLastX;
+      orbitLastX = e.clientX;
+      orbitDragDistance += Math.abs(dx);
+      orbitAngle += dx * 0.35;
+      orbitVelocity = dx * 0.28;
+    });
+
+    window.addEventListener('pointerup', (e) => {
+      if (!orbitDragging) return;
+      orbitDragging = false;
+      orbitStage.classList.remove('is-dragging');
+      if (orbitDragDistance < 20) {
+        const hitEl = findTeeAtPoint(e.clientX, e.clientY);
+        if (hitEl) triggerOpenTee(hitEl.dataset.orbitId, hitEl);
+      }
+    });
+
+    orbitItems.forEach(el => {
+      el.addEventListener('pointerenter', () => { orbitHoverPaused = false; });
+      el.addEventListener('pointerleave', () => { if (!selectedOrbitTeeId) orbitHoverPaused = false; });
+      el.addEventListener('click', (e) => {
+        if (orbitDragDistance >= 20) {
+          e.preventDefault();
+          return;
+        }
+        triggerOpenTee(el.dataset.orbitId, el);
+      });
+    });
+
+    window.addEventListener('resize', () => {
+      layoutOrbit();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+      renderProducts();
+      renderCart();
+      setTimeout(syncActiveNav, 80);
+      if (orbitRafId) cancelAnimationFrame(orbitRafId);
+      layoutOrbit();
+      orbitRafId = requestAnimationFrame(tickOrbit);
+    });
+
+
+    // --- Built-in AESTOW Dark Ambient Streetwear Track (Web Audio API) ---
+    let audioCtx = null;
+    let musicLoopId = null;
+    let isTrackPlaying = false;
+    let stepIdx = 0;
+
+    // Moody minor chord progression (C minor -> Ab maj -> F minor -> G7)
+    const BASS_NOTES = [65.41, 65.41, 51.91, 51.91, 43.65, 43.65, 49.00, 49.00];
+    const PAD_CHORDS = [
+      [130.81, 155.56, 196.00],
+      [103.83, 130.81, 155.56],
+      [87.31, 103.83, 130.81],
+      [98.00, 123.47, 146.83]
+    ];
+
+    function playKick(t) {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(115, t);
+      osc.frequency.exponentialRampToValueAtTime(34, t + 0.16);
+      gain.gain.setValueAtTime(0.32, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(t);
+      osc.stop(t + 0.29);
+    }
+
+    function playHat(t) {
+      const bufSize = audioCtx.sampleRate * 0.04;
+      const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufSize);
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buf;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'highpass';
+      filter.frequency.value = 6500;
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.045, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      noise.start(t);
+    }
+
+    function playPad(freqs, t) {
+      freqs.forEach(f => {
+        const osc = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = f;
+        filter.type = 'lowpass';
+        filter.frequency.value = 680;
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.045, t + 0.35);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 1.85);
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + 1.9);
+      });
+    }
+
+    function triggerBeatStep() {
+      if (!audioCtx || !isTrackPlaying) return;
+      const now = audioCtx.currentTime;
+      const s = stepIdx % 8;
+      if (s === 0 || s === 3 || s === 6) playKick(now);
+      if (s % 2 === 1) playHat(now);
+      if (s === 0) {
+        const chordIdx = Math.floor(stepIdx / 8) % PAD_CHORDS.length;
+        playPad(PAD_CHORDS[chordIdx], now);
+      }
+      // Sub bass pulse
+      const bassOsc = audioCtx.createOscillator();
+      const bassGain = audioCtx.createGain();
+      bassOsc.type = 'sine';
+      bassOsc.frequency.value = BASS_NOTES[Math.floor(stepIdx / 2) % BASS_NOTES.length];
+      bassGain.gain.setValueAtTime(0.09, now);
+      bassGain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+      bassOsc.connect(bassGain);
+      bassGain.connect(audioCtx.destination);
+      bassOsc.start(now);
+      bassOsc.stop(now + 0.33);
+      stepIdx++;
+    }
+
+    function toggleBuiltInTrack() {
+      const btn = document.getElementById('music-icon-badge');
+      const dot = document.getElementById('music-status-dot');
+      const label = document.getElementById('music-icon-label');
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        audioCtx = new AC();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      isTrackPlaying = !isTrackPlaying;
+      if (isTrackPlaying) {
+        triggerBeatStep();
+        if (musicLoopId) clearInterval(musicLoopId);
+        musicLoopId = setInterval(triggerBeatStep, 260);
+        btn.classList.add('border-emerald-400', 'text-emerald-300');
+        dot.className = 'h-2 w-2 rounded-full bg-emerald-400 animate-pulse';
+        if (label) label.textContent = 'AESTOW Beat';
+        showToast('Playing AESTOW ambient beat');
+      } else {
+        if (musicLoopId) clearInterval(musicLoopId);
+        musicLoopId = null;
+        btn.classList.remove('border-emerald-400', 'text-emerald-300');
+        dot.className = 'h-2 w-2 rounded-full bg-white/40';
+        if (label) label.textContent = 'Play';
+        showToast('Soundtrack paused');
+      }
+    }
+
+    // Make the floating song panel smoothly draggable anywhere on screen!
+    const musicBadge = document.getElementById('music-icon-badge');
+    let mbDragging = false;
+    let mbMoved = false;
+    let mbStartX = 0, mbStartY = 0, mbOrigX = 0, mbOrigY = 0;
+
+    // Restore saved corner/position if user moved it earlier
+    try {
+      const savedPos = JSON.parse(localStorage.getItem('aestow_music_pos') || 'null');
+      if (savedPos && typeof savedPos.left === 'number' && typeof savedPos.top === 'number') {
+        const clampedL = Math.max(8, Math.min(window.innerWidth - 110, savedPos.left));
+        const clampedT = Math.max(8, Math.min(window.innerHeight - 54, savedPos.top));
+        musicBadge.style.left = `${clampedL}px`;
+        musicBadge.style.top = `${clampedT}px`;
+        musicBadge.style.right = 'auto';
+        musicBadge.style.bottom = 'auto';
+      }
+    } catch (e) {}
+
+    musicBadge.addEventListener('pointerdown', (e) => {
+      mbDragging = true;
+      mbMoved = false;
+      const rect = musicBadge.getBoundingClientRect();
+      mbStartX = e.clientX;
+      mbStartY = e.clientY;
+      mbOrigX = rect.left;
+      mbOrigY = rect.top;
+      musicBadge.setPointerCapture(e.pointerId);
+    });
+
+    musicBadge.addEventListener('pointermove', (e) => {
+      if (!mbDragging) return;
+      const dx = e.clientX - mbStartX;
+      const dy = e.clientY - mbStartY;
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) mbMoved = true;
+      if (!mbMoved) return;
+      const newLeft = Math.max(8, Math.min(window.innerWidth - musicBadge.offsetWidth - 8, mbOrigX + dx));
+      const newTop = Math.max(8, Math.min(window.innerHeight - musicBadge.offsetHeight - 8, mbOrigY + dy));
+      musicBadge.style.left = `${newLeft}px`;
+      musicBadge.style.top = `${newTop}px`;
+      musicBadge.style.right = 'auto';
+      musicBadge.style.bottom = 'auto';
+    });
+
+    musicBadge.addEventListener('pointerup', (e) => {
+      if (!mbDragging) return;
+      mbDragging = false;
+      if (mbMoved) {
+        const rect = musicBadge.getBoundingClientRect();
+        try {
+          localStorage.setItem('aestow_music_pos', JSON.stringify({ left: rect.left, top: rect.top }));
+        } catch (err) {}
+      } else {
+        toggleBuiltInTrack();
+      }
+    });
+
+    // --- Sync Stock Status & Orders from Shared Admin Demo State ---
+    function loadSharedStockAndOrders() {
+      let stockMap = { butterfly: 'IN_STOCK', figures: 'IN_STOCK', swords: 'LOW_STOCK', neon: 'IN_STOCK', moth: 'IN_STOCK', chrome: 'IN_STOCK' };
+      let orders = [
+        { id: 'aestow_173470112', customer: 'Arjun Nair', item: 'Butterfly Oversized (L)', amount: 2300, status: 'DELIVERED', trackingId: 'DTDC8841209IN', trackingUrl: 'https://www.dtdc.in/tracking.asp' },
+        { id: 'aestow_173470245', customer: 'Fathima K', item: 'Luna Moth Oversized (M)', amount: 2300, status: 'SHIPPED', trackingId: 'DLV4410982IN', trackingUrl: 'https://www.delhivery.com/' },
+        { id: 'aestow_173470390', customer: 'Rohan Menon', item: 'Chrome Gothic (XL)', amount: 2499, status: 'PAID', trackingId: '', trackingUrl: '' }
+      ];
+      try {
+        const raw = localStorage.getItem('aestow_shared_demo_state');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.stockMap) stockMap = { ...stockMap, ...parsed.stockMap };
+          if (Array.isArray(parsed.orders) && parsed.orders.length) orders = parsed.orders;
+        }
+      } catch (e) {}
+      return { stockMap, orders };
+    }
+
+    let currentPdpProduct = null;
+    const origOpenProductPage = openProductPage;
+    openProductPage = function(productId) {
+      origOpenProductPage(productId);
+      const p = PRODUCTS.find(x => x.id === productId);
+      if (!p) return;
+      currentPdpProduct = p;
+
+      // Populate side thumbnails
+      document.getElementById('pdp-thumb-studio').src = p.image;
+      document.getElementById('pdp-thumb-detail').src = p.image;
+      document.getElementById('pdp-thumb-cutout').src = p.cutout || p.image;
+      setPdpView('studio');
+
+      // Apply live Stock Status from Admin Panel
+      const { stockMap } = loadSharedStockAndOrders();
+      const st = stockMap[p.id] || 'IN_STOCK';
+      const badge = document.getElementById('pdp-stock-badge');
+      const addBtn = document.getElementById('pdp-add-btn');
+      const buyBtn = document.getElementById('pdp-buy-btn');
+
+      if (st === 'SOLD_OUT') {
+        badge.textContent = 'Sold Out';
+        badge.className = 'rounded-full bg-[#ff1e1e]/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#ff4d4d]';
+        addBtn.disabled = true; buyBtn.disabled = true;
+        addBtn.classList.add('opacity-40', 'cursor-not-allowed');
+        buyBtn.classList.add('opacity-40', 'cursor-not-allowed');
+        addBtn.querySelector('span').textContent = 'Sold Out';
+        buyBtn.querySelector('span').textContent = 'Out of Stock';
+      } else if (st === 'LOW_STOCK') {
+        badge.textContent = 'Low Stock — Few Left';
+        badge.className = 'rounded-full bg-amber-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-300';
+        addBtn.disabled = false; buyBtn.disabled = false;
+        addBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+        buyBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+        addBtn.querySelector('span').textContent = 'Add to Bag';
+        buyBtn.querySelector('span').textContent = 'Buy Now';
+      } else {
+        badge.textContent = 'In Stock';
+        badge.className = 'rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-400';
+        addBtn.disabled = false; buyBtn.disabled = false;
+        addBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+        buyBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+        addBtn.querySelector('span').textContent = 'Add to Bag';
+        buyBtn.querySelector('span').textContent = 'Buy Now';
+      }
+    };
+
+    function setPdpView(mode) {
+      if (!currentPdpProduct) return;
+      const stage = document.getElementById('pdp-main-stage');
+      const img = document.getElementById('pdp-img');
+      document.querySelectorAll('.pdp-thumb-btn').forEach(b => {
+        const active = b.dataset.pdpView === mode;
+        b.className = active
+          ? 'pdp-thumb-btn h-20 w-20 overflow-hidden rounded-xl border-2 border-white bg-[#f3f3f3] p-1.5 transition'
+          : 'pdp-thumb-btn h-20 w-20 overflow-hidden rounded-xl border border-white/15 bg-[#f3f3f3] p-1.5 opacity-70 transition hover:opacity-100';
+      });
+      if (mode === 'detail') {
+        stage.style.background = '#f3f3f3';
+        img.src = currentPdpProduct.image;
+        img.className = 'max-h-[420px] w-full scale-150 object-contain drop-shadow-xl transition duration-300';
+      } else if (mode === 'cutout') {
+        stage.style.background = 'linear-gradient(180deg, #15749e 0%, #071e2b 65%, #000000 100%)';
+        img.src = currentPdpProduct.cutout || currentPdpProduct.image;
+        img.className = 'max-h-[420px] w-full object-contain drop-shadow-2xl transition duration-300';
+      } else {
+        stage.style.background = '#f3f3f3';
+        img.src = currentPdpProduct.image;
+        img.className = 'max-h-[420px] w-full object-contain drop-shadow-xl transition duration-300';
+      }
+    }
+
+    document.querySelectorAll('.pdp-thumb-btn').forEach(b => {
+      b.addEventListener('click', () => setPdpView(b.dataset.pdpView));
+    });
+
+    // Full View Lightbox
+    const fvModal = document.getElementById('fullview-modal');
+    document.getElementById('pdp-fullscreen-btn').addEventListener('click', () => {
+      document.getElementById('fullview-img').src = document.getElementById('pdp-img').src;
+      fvModal.classList.remove('hidden');
+      fvModal.classList.add('flex');
+    });
+    document.getElementById('fullview-close-btn').addEventListener('click', () => {
+      fvModal.classList.add('hidden');
+      fvModal.classList.remove('flex');
+    });
+    fvModal.addEventListener('click', e => {
+      if (e.target === fvModal) { fvModal.classList.add('hidden'); fvModal.classList.remove('flex'); }
+    });
+
+    // Track Order Modal
+    const trackModal = document.getElementById('track-modal');
+    document.getElementById('track-open-btn').addEventListener('click', () => {
+      trackModal.classList.remove('hidden');
+      trackModal.classList.add('flex');
+      document.getElementById('track-result').classList.add('hidden');
+    });
+    document.getElementById('track-close-btn').addEventListener('click', () => {
+      trackModal.classList.add('hidden');
+      trackModal.classList.remove('flex');
+    });
+    trackModal.addEventListener('click', e => {
+      if (e.target === trackModal) { trackModal.classList.add('hidden'); trackModal.classList.remove('flex'); }
+    });
+    document.getElementById('track-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const q = document.getElementById('track-input').value.trim().toLowerCase();
+      const { orders } = loadSharedStockAndOrders();
+      const found = orders.find(o => o.id.toLowerCase() === q);
+      const resEl = document.getElementById('track-result');
+      resEl.classList.remove('hidden');
+      if (!found) {
+        resEl.innerHTML = `<p class="text-[#ff4d4d] font-semibold">Order ID not found. Check your ID or try aestow_173470112.</p>`;
+        return;
+      }
+      const badgeCls = found.status === 'DELIVERED'
+        ? 'bg-emerald-500/20 text-emerald-400'
+        : found.status === 'SHIPPED'
+          ? 'bg-cyan-500/20 text-cyan-300'
+          : 'bg-amber-500/20 text-amber-300';
+      const stepNum = found.status === 'DELIVERED' ? 3 : found.status === 'SHIPPED' ? 2 : 1;
+      resEl.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="font-mono font-bold text-white">${found.id}</span>
+          <span class="rounded-full px-2.5 py-0.5 text-[10px] font-bold ${badgeCls}">${found.status}</span>
+        </div>
+        <p class="mt-1.5 text-white/75">${found.item} • ₹${Number(found.amount).toFixed(2)}</p>
+        <div class="mt-3 grid grid-cols-3 gap-1.5 text-center text-[10px]">
+          <div class="rounded-lg py-1.5 ${stepNum >= 1 ? 'bg-white text-black font-bold' : 'bg-white/5 text-white/40'}">Confirmed</div>
+          <div class="rounded-lg py-1.5 ${stepNum >= 2 ? 'bg-cyan-400 text-black font-bold' : 'bg-white/5 text-white/40'}">Shipped</div>
+          <div class="rounded-lg py-1.5 ${stepNum >= 3 ? 'bg-emerald-400 text-black font-bold' : 'bg-white/5 text-white/40'}">Delivered</div>
+        </div>
+        ${found.trackingId ? `
+          <div class="mt-3 flex items-center justify-between rounded-lg border border-white/10 bg-zinc-900 px-3 py-2">
+            <div>
+              <p class="text-[10px] text-white/45">Tracking ID</p>
+              <p class="font-mono font-bold text-white">${found.trackingId}</p>
+            </div>
+            ${found.trackingUrl ? `<a href="${found.trackingUrl}" target="_blank" rel="noopener noreferrer" class="rounded-full bg-cyan-400 px-3 py-1 text-[10px] font-bold text-black hover:bg-cyan-300">Track Link →</a>` : ''}
+          </div>
+        ` : `<p class="mt-3 text-[11px] text-white/50">Tracking ID will appear here once dispatched.</p>`}
+      `;
+    });
+  </script>
+
+<script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
+<script>
+(function() {
+  // Load live store settings & product stock status from Node.js backend
+  fetch('/api/store')
+    .then(r => r.ok ? r.json() : null)
+    .then(data => {
+      if (!data || !Array.isArray(data.products)) return;
+      if (window.AESTOW_PRODUCTS) {
+        data.products.forEach(serverP => {
+          const localP = window.AESTOW_PRODUCTS.find(p => p.id === serverP.id);
+          if (localP) {
+            localP.price = serverP.price;
+            localP.title = serverP.title;
+            localP.tag = serverP.tag;
+            localP.stockStatus = serverP.stockStatus || 'IN_STOCK';
+          }
+        });
+      }
+    })
+    .catch(() => {});
+
+  // After Cashfree redirects back: confirm payment with the server
+  (function handleReturn() {
+    const oid = new URLSearchParams(location.search).get('order_id');
+    if (!oid) return;
+    history.replaceState(null, '', location.pathname);
+    fetch('/api/verify-order/' + encodeURIComponent(oid))
+      .then(r => r.json())
+      .then(d => {
+        const bar = document.createElement('div');
+        bar.style.cssText = 'position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:20px;';
+        const ok = d && d.verified;
+        bar.innerHTML = '<div style="max-width:360px;background:#0f172a;border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:22px;color:#f8fafc;text-align:center;font-family:system-ui,sans-serif;">' +
+          '<div style="font-size:34px;">' + (ok ? '✅' : '⚠️') + '</div>' +
+          '<h3 style="margin:8px 0 6px;font-size:17px;font-weight:700;">' + (ok ? 'Payment successful' : 'Payment not completed') + '</h3>' +
+          (ok ? '<p style="font-size:13px;color:#cbd5e1;margin:0 0 10px;">Save your Order ID to track your order:</p><div style="font-size:13px;font-weight:700;background:rgba(255,255,255,.08);padding:8px;border-radius:8px;word-break:break-all;">' + oid + '</div>'
+              : '<p style="font-size:13px;color:#cbd5e1;margin:0;">If money was deducted, it will be refunded automatically. Please try again.</p>') +
+          '<button style="margin-top:14px;background:#fff;color:#000;border:0;border-radius:99px;padding:10px 22px;font-weight:700;font-size:13px;" onclick="' + (ok ? 'location.reload()' : 'this.parentNode.parentNode.remove()') + '">Close</button></div>';
+        document.body.appendChild(bar);
+        if (ok) { try { localStorage.removeItem('fearless_cart'); } catch (e) {} }
+      })
+      .catch(() => {});
+  })();
+
+  // Override order tracking lookup to query live backend when available
+  const origTrackBtn = document.getElementById('track-submit-btn');
+  if (origTrackBtn) {
+    origTrackBtn.addEventListener('click', function() {
+      const inp = document.getElementById('track-order-input');
+      const id = (inp ? inp.value : '').trim();
+      if (!id) return;
+      fetch('/api/orders/track/' + encodeURIComponent(id))
+        .then(r => r.ok ? r.json() : null)
+        .then(order => {
+          if (!order || !order.id) return;
+          const res = document.getElementById('track-result');
+          if (!res) return;
+          const steps = ['PAID', 'SHIPPED', 'DELIVERED'];
+          const idx = Math.max(0, steps.indexOf(order.status));
+          const safeUrl = (order.trackingUrl && /^https?:\/\//i.test(order.trackingUrl)) ? order.trackingUrl : '';
+          res.innerHTML =
+            '<div style="background:#0f172a;border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:14px;color:#f8fafc;">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">' +
+                '<strong style="font-size:13px;">' + order.id + '</strong>' +
+                '<span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:rgba(56,189,248,0.15);color:#38bdf8;">' + order.status + '</span>' +
+              '</div>' +
+              '<div style="font-size:12px;color:#94a3b8;margin-bottom:10px;">' + order.customerName + ' · ₹' + Number(order.totalINR || 0).toLocaleString('en-IN') + '</div>' +
+              '<div style="display:flex;gap:6px;margin-bottom:12px;">' +
+                steps.map((s, i) => '<div style="flex:1;height:4px;border-radius:99px;background:' + (i <= idx ? '#38bdf8' : 'rgba(255,255,255,0.12)') + ';"></div>').join('') +
+              '</div>' +
+              (order.trackingId
+                ? '<div style="font-size:12px;margin-bottom:6px;">Tracking ID: <strong style="color:#fff;">' + order.trackingId + '</strong></div>' +
+                  (safeUrl ? '<a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer" style="display:inline-block;font-size:12px;font-weight:600;color:#38bdf8;text-decoration:underline;">Open Courier Tracking ↗</a>' : '')
+                : '<div style="font-size:12px;color:#94a3b8;">Tracking ID will appear here once shipped.</div>') +
+            '</div>';
+        })
+        .catch(() => {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

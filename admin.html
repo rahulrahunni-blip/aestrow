@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AESTOW — Master Admin Panel</title>
+<style>
+  :root {
+    --bg: #05070c;
+    --surface: #0c111d;
+    --surface-2: #131a2b;
+    --border: rgba(255,255,255,0.10);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --red: #ef4444;
+    --green: #22c55e;
+    --amber: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.45;
+  }
+  button, input, select { font: inherit; color: inherit; }
+  .login-wrap {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+  }
+  .login-card {
+    width: 100%; max-width: 380px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px;
+  }
+  .login-card h1 { font-size: 20px; letter-spacing: 0.08em; margin-bottom: 4px; }
+  .login-card .sub { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .field label { font-size: 12px; color: var(--muted); }
+  .input, .select {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 9px 12px; font-size: 13px; outline: none; width: 100%;
+  }
+  .input:focus, .select:focus { border-color: var(--accent); }
+  .btn {
+    background: var(--text); color: #05070c; border: none; border-radius: 10px;
+    padding: 9px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .btn:hover { opacity: 0.88; }
+  .btn-primary { background: var(--accent); color: #04121f; }
+  .btn-success { background: var(--green); color: #04200e; }
+  .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn-danger { background: rgba(239,68,68,0.16); color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); }
+  .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(5,7,12,0.88); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { display: flex; align-items: baseline; gap: 8px; }
+  .brand strong { font-size: 16px; letter-spacing: 0.14em; }
+  .brand span { font-size: 11px; color: var(--red); font-weight: 700; letter-spacing: 0.1em; }
+  .topbar-right { display: flex; align-items: center; gap: 10px; position: relative; }
+  .bell-btn {
+    position: relative; background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 7px 10px; cursor: pointer; font-size: 14px;
+  }
+  .badge {
+    position: absolute; top: -5px; right: -5px; background: var(--red); color: #fff;
+    font-size: 10px; font-weight: 800; min-width: 17px; height: 17px; border-radius: 99px;
+    display: inline-flex; align-items: center; justify-content: center; padding: 0 4px;
+  }
+  .notif-drawer {
+    position: absolute; right: 0; top: 44px; width: 320px; max-width: calc(100vw - 32px);
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.55); overflow: hidden; display: none; z-index: 60;
+  }
+  .notif-drawer.open { display: block; }
+  .notif-head {
+    padding: 12px 14px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700;
+  }
+  .notif-list { max-height: 280px; overflow-y: auto; }
+  .notif-item {
+    padding: 11px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 12px;
+  }
+  .notif-item.unread { background: rgba(56,189,248,0.08); }
+  .notif-time { color: var(--muted); font-size: 11px; margin-top: 3px; }
+  .container { max-width: 1080px; margin: 0 auto; padding: 20px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+  .stat .label { color: var(--muted); font-size: 12px; }
+  .stat .val { font-size: 24px; font-weight: 800; margin-top: 4px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .tab {
+    background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+    padding: 8px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .tab.active { background: var(--text); color: #05070c; border-color: var(--text); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px; margin-bottom: 12px;
+  }
+  .grid-products { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+  .prod-head { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+  .prod-head img { width: 58px; height: 58px; object-fit: cover; border-radius: 10px; background: #111; }
+  .pill {
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px;
+  }
+  .pill-in { background: rgba(34,197,94,0.16); color: #4ade80; }
+  .pill-low { background: rgba(245,158,11,0.18); color: #fbbf24; }
+  .pill-out { background: rgba(239,68,68,0.18); color: #f87171; }
+  .pill-paid { background: rgba(56,189,248,0.16); color: #38bdf8; }
+  .pill-shipped { background: rgba(245,158,11,0.18); color: #fbbf24; }
+  .pill-delivered { background: rgba(34,197,94,0.18); color: #4ade80; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .order-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .order-meta { font-size: 12px; color: var(--muted); }
+  .track-row { display: grid; grid-template-columns: 1fr 1.4fr auto auto; gap: 8px; margin-top: 10px; }
+  @media (max-width: 720px) { .track-row { grid-template-columns: 1fr; } }
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #f8fafc; color: #05070c; font-size: 13px; font-weight: 700;
+    padding: 10px 18px; border-radius: 99px; box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    display: none; z-index: 100;
+  }
+  .toast.show { display: block; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div id="login-view" class="login-wrap">
+  <div class="login-card">
+    <h1>AESTOW</h1>
+    <p class="sub">Master Admin Panel — enter your <code>ADMIN_SECRET_KEY</code></p>
+    <div class="field">
+      <label for="admin-key-input">Admin Secret Key</label>
+      <input id="admin-key-input" class="input" type="password" placeholder="aestow-admin-change-me" />
+    </div>
+    <button id="login-btn" class="btn btn-primary" style="width:100%;">Unlock Panel</button>
+    <p id="login-err" style="color:#f87171;font-size:12px;margin-top:10px;"></p>
+  </div>
+</div>
+
+<div id="app-view" class="hidden">
+  <header class="topbar">
+    <div class="brand">
+      <strong>AESTOW</strong>
+      <span>ADMIN</span>
+    </div>
+    <div class="topbar-right">
+      <a href="/" class="btn btn-ghost btn-sm" style="text-decoration:none;">Storefront ↗</a>
+      <button id="notif-btn" class="bell-btn" title="Order Notifications">
+        🔔 <span id="notif-badge" class="badge hidden">0</span>
+      </button>
+      <div id="notif-drawer" class="notif-drawer">
+        <div class="notif-head">
+          <span>Order Notifications</span>
+          <button id="mark-read-btn" class="btn btn-ghost btn-sm">Mark all read</button>
+        </div>
+        <div id="notif-list" class="notif-list"></div>
+      </div>
+      <button id="logout-btn" class="btn btn-ghost btn-sm">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="stats">
+      <div class="stat"><div class="label">Total Revenue</div><div id="stat-rev" class="val">₹0</div></div>
+      <div class="stat"><div class="label">Confirmed Orders</div><div id="stat-orders" class="val">0</div></div>
+      <div class="stat"><div class="label">Products</div><div id="stat-prods" class="val">0</div></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="orders">Cashfree Orders</button>
+      <button class="tab" data-tab="products">Products & Stock</button>
+      <button class="tab" data-tab="settings">Brand & Music</button>
+    </div>
+
+    <section id="tab-orders" class="panel active">
+      <div class="filters">
+        <button class="tab active" data-filter="ALL">All</button>
+        <button class="tab" data-filter="PAID">Paid</button>
+        <button class="tab" data-filter="SHIPPED">Shipped</button>
+        <button class="tab" data-filter="DELIVERED">Delivered</button>
+      </div>
+      <div id="orders-list"></div>
+    </section>
+
+    <section id="tab-products" class="panel">
+      <div class="card">
+        <h3 style="font-size:14px;margin-bottom:10px;">Add New Product</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;">
+          <input id="new-title" class="input" placeholder="Title" />
+          <input id="new-price" class="input" type="number" placeholder="Price (INR)" />
+          <input id="new-tag" class="input" placeholder="Tag (e.g. Drop 05)" />
+          <input id="new-image" class="input" placeholder="/tee_butterfly_card.jpg" />
+          <button id="add-prod-btn" class="btn btn-primary">Add Product</button>
+        </div>
+      </div>
+      <div id="products-list" class="grid-products"></div>
+    </section>
+
+    <section id="tab-settings" class="panel">
+      <div class="card" style="max-width:560px;">
+        <h3 style="font-size:14px;margin-bottom:12px;">Brand Settings</h3>
+        <div class="field"><label>Brand Name</label><input id="set-brand" class="input" /></div>
+        <div class="field"><label>Sub Wordmark</label><input id="set-sub" class="input" /></div>
+        <div class="field"><label>Hero Sky Color (hex)</label><input id="set-sky" class="input" placeholder="#146185" /></div>
+        <button id="save-settings-btn" class="btn btn-primary">Save Settings</button>
+      </div>
+      <div class="card" style="max-width:560px;">
+        <h3 style="font-size:14px;margin-bottom:12px;">Spotify Music Player</h3>
+        <div class="field"><label>Spotify Track / Playlist URL</label><input id="set-spotify" class="input" placeholder="https://open.spotify.com/track/..." /></div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:12px;">
+          <input id="set-music-on" type="checkbox" /> Enable Music Player on Storefront
+        </label>
+        <button id="save-music-btn" class="btn btn-primary">Save Music</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+let ADMIN_KEY = sessionStorage.getItem('aestow_admin_key') || '';
+let STATE = { settings: {}, products: [], orders: [], notifications: [], unreadCount: 0, stats: {} };
+let ORDER_FILTER = 'ALL';
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+async function api(path, opts = {}) {
+  const res = await fetch(path, {
+    ...opts,
+    headers: { 'Content-Type': 'application/json', 'x-admin-key': ADMIN_KEY, ...(opts.headers || {}) }
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || 'Request failed');
+  return data;
+}
+
+async function loadOverview() {
+  const data = await api('/api/admin/overview');
+  STATE = data;
+  document.getElementById('login-view').classList.add('hidden');
+  document.getElementById('app-view').classList.remove('hidden');
+  renderAll();
+}
+
+function stockBadge(status) {
+  if (status === 'SOLD_OUT') return '<span class="pill pill-out">Sold Out</span>';
+  if (status === 'LOW_STOCK') return '<span class="pill pill-low">Low Stock</span>';
+  return '<span class="pill pill-in">In Stock</span>';
+}
+
+function statusBadge(status) {
+  if (status === 'DELIVERED') return '<span class="pill pill-delivered">Delivered</span>';
+  if (status === 'SHIPPED') return '<span class="pill pill-shipped">Shipped</span>';
+  return `<span class="pill pill-paid">${status}</span>`;
+}
+
+function renderAll() {
+  document.getElementById('stat-rev').textContent = '₹' + Number(STATE.stats.totalRevenueINR || 0).toLocaleString('en-IN');
+  document.getElementById('stat-orders').textContent = STATE.stats.totalOrders || 0;
+  document.getElementById('stat-prods').textContent = STATE.stats.productCount || 0;
+
+  const badge = document.getElementById('notif-badge');
+  const unread = STATE.unreadCount || 0;
+  badge.textContent = unread;
+  badge.classList.toggle('hidden', unread === 0);
+
+  const nList = document.getElementById('notif-list');
+  nList.innerHTML = (STATE.notifications || []).length
+    ? STATE.notifications.map(n => `
+        <div class="notif-item ${n.read ? '' : 'unread'}">
+          <div>${n.message}</div>
+          <div class="notif-time">${n.orderId} · ${new Date(n.createdAt).toLocaleString()}</div>
+        </div>`).join('')
+    : '<div class="notif-item" style="color:#94a3b8;">No notifications yet.</div>';
+
+  renderOrders();
+  renderProducts();
+
+  document.getElementById('set-brand').value = STATE.settings.brandName || 'AESTOW';
+  document.getElementById('set-sub').value = STATE.settings.subWordmark || 'ORIGINALS';
+  document.getElementById('set-sky').value = STATE.settings.heroSkyColor || '#146185';
+  document.getElementById('set-spotify').value = STATE.settings.spotifyRawUrl || '';
+  document.getElementById('set-music-on').checked = Boolean(STATE.settings.musicEnabled);
+}
+
+function renderOrders() {
+  const list = document.getElementById('orders-list');
+  const filtered = (STATE.orders || []).filter(o => ORDER_FILTER === 'ALL' || o.status === ORDER_FILTER);
+  if (!filtered.length) {
+    list.innerHTML = '<div class="card" style="color:#94a3b8;font-size:13px;">No orders in this filter.</div>';
+    return;
+  }
+  list.innerHTML = filtered.map(o => `
+    <div class="card">
+      <div class="order-top">
+        <div>
+          <strong style="font-size:14px;">${o.id}</strong> ${statusBadge(o.status)}
+          <div class="order-meta" style="margin-top:4px;">
+            ${o.customer?.name || 'Customer'} · ${o.customer?.phone || ''} · ₹${Number(o.totalINR || 0).toLocaleString('en-IN')}
+          </div>
+          <div class="order-meta">${o.customer?.email || ''}<br>${o.customer?.address || ''}${o.customer?.city ? ', ' + o.customer.city : ''} ${o.customer?.pincode || ''}</div>
+          <div class="order-meta">${(o.items || []).map(i => `${i.title} (${i.size}) ×${i.qty}`).join(', ')}</div>
+        </div>
+        <div class="order-meta">${new Date(o.createdAt).toLocaleDateString()}</div>
+      </div>
+      <div class="track-row">
+        <input class="input" id="tid-${o.id}" placeholder="Tracking ID (e.g. DTDC12345IN)" value="${o.trackingId || ''}" />
+        <input class="input" id="turl-${o.id}" placeholder="Tracking Search URL (https://...)" value="${o.trackingUrl || ''}" />
+        <button class="btn btn-primary btn-sm" onclick="saveTracking('${o.id}')">Save Tracking & Ship</button>
+        ${o.status === 'DELIVERED'
+          ? '<button class="btn btn-ghost btn-sm" disabled>Delivered ✓</button>'
+          : `<button class="btn btn-success btn-sm" onclick="confirmDelivered('${o.id}')">Confirm Delivered ✓</button>`}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderProducts() {
+  const list = document.getElementById('products-list');
+  list.innerHTML = (STATE.products || []).map(p => `
+    <div class="card">
+      <div class="prod-head">
+        <img src="${p.image}" alt="${p.title}" />
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.title}</div>
+          <div style="font-size:12px;color:#94a3b8;margin-top:2px;">₹${p.price} · ${p.tag || 'Drop'}</div>
+          <div style="margin-top:5px;">${stockBadge(p.stockStatus || 'IN_STOCK')}</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <select class="select" onchange="updateStock('${p.id}', this.value)">
+          <option value="IN_STOCK" ${p.stockStatus === 'IN_STOCK' || !p.stockStatus ? 'selected' : ''}>In Stock</option>
+          <option value="LOW_STOCK" ${p.stockStatus === 'LOW_STOCK' ? 'selected' : ''}>Low Stock</option>
+          <option value="SOLD_OUT" ${p.stockStatus === 'SOLD_OUT' ? 'selected' : ''}>Sold Out</option>
+        </select>
+        <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">Delete</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function saveTracking(orderId) {
+  try {
+    const trackingId = document.getElementById('tid-' + orderId).value.trim();
+    const trackingUrl = document.getElementById('turl-' + orderId).value.trim();
+    await api(`/api/admin/orders/${encodeURIComponent(orderId)}/tracking`, {
+      method: 'PUT',
+      body: JSON.stringify({ trackingId, trackingUrl })
+    });
+    toast('Tracking saved & marked Shipped');
+    await loadOverview();
+  } catch (e) { toast(e.message); }
+}
+
+async function confirmDelivered(orderId) {
+  try {
+    await api(`/api/admin/orders/${encodeURIComponent(orderId)}/deliver`, { method: 'POST' });
+    toast('Delivery confirmed ✓');
+    await loadOverview();
+  } catch (e) { toast(e.message); }
+}
+
+async function updateStock(productId, stockStatus) {
+  try {
+    await api(`/api/admin/products/${encodeURIComponent(productId)}`, {
+      method: 'PUT',
+      body: JSON.stringify({ stockStatus })
+    });
+    toast('Stock updated: ' + stockStatus.replace('_', ' '));
+    await loadOverview();
+  } catch (e) { toast(e.message); }
+}
+
+async function deleteProduct(productId) {
+  try {
+    await api(`/api/admin/products/${encodeURIComponent(productId)}`, { method: 'DELETE' });
+    toast('Product deleted');
+    await loadOverview();
+  } catch (e) { toast(e.message); }
+}
+
+document.getElementById('login-btn').addEventListener('click', async () => {
+  ADMIN_KEY = document.getElementById('admin-key-input').value.trim();
+  try {
+    await loadOverview();
+    sessionStorage.setItem('aestow_admin_key', ADMIN_KEY);
+  } catch (e) {
+    document.getElementById('login-err').textContent = e.message;
+  }
+});
+
+document.getElementById('logout-btn').addEventListener('click', () => {
+  sessionStorage.removeItem('aestow_admin_key');
+  ADMIN_KEY = '';
+  location.reload();
+});
+
+document.getElementById('notif-btn').addEventListener('click', () => {
+  document.getElementById('notif-drawer').classList.toggle('open');
+});
+
+document.getElementById('mark-read-btn').addEventListener('click', async () => {
+  try {
+    await api('/api/admin/notifications/read', { method: 'POST' });
+    STATE.unreadCount = 0;
+    STATE.notifications.forEach(n => n.read = true);
+    renderAll();
+    toast('Notifications marked read');
+  } catch (e) { toast(e.message); }
+});
+
+document.querySelectorAll('.tabs .tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tabs .tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+document.querySelectorAll('.filters .tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filters .tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    ORDER_FILTER = btn.dataset.filter;
+    renderOrders();
+  });
+});
+
+document.getElementById('add-prod-btn').addEventListener('click', async () => {
+  try {
+    await api('/api/admin/products', {
+      method: 'POST',
+      body: JSON.stringify({
+        title: document.getElementById('new-title').value.trim(),
+        price: Number(document.getElementById('new-price').value),
+        tag: document.getElementById('new-tag').value.trim() || 'New',
+        image: document.getElementById('new-image').value.trim()
+      })
+    });
+    document.getElementById('new-title').value = '';
+    document.getElementById('new-price').value = '';
+    document.getElementById('new-tag').value = '';
+    document.getElementById('new-image').value = '';
+    toast('Product added');
+    await loadOverview();
+  } catch (e) { toast(e.message); }
+});
+
+document.getElementById('save-settings-btn').addEventListener('click', async () => {
+  try {
+    await api('/api/admin/settings', {
+      method: 'PUT',
+      body: JSON.stringify({
+        brandName: document.getElementById('set-brand').value.trim(),
+        subWordmark: document.getElementById('set-sub').value.trim(),
+        heroSkyColor: document.getElementById('set-sky').value.trim()
+      })
+    });
+    toast('Settings saved');
+    await loadOverview();
+  } catch (e) { toast(e.message); }
+});
+
+document.getElementById('save-music-btn').addEventListener('click', async () => {
+  try {
+    await api('/api/admin/music', {
+      method: 'PUT',
+      body: JSON.stringify({
+        spotifyRawUrl: document.getElementById('set-spotify').value.trim(),
+        musicEnabled: document.getElementById('set-music-on').checked
+      })
+    });
+    toast('Music settings saved');
+    await loadOverview();
+  } catch (e) { toast(e.message); }
+});
+
+if (ADMIN_KEY) {
+  loadOverview().catch(() => { sessionStorage.removeItem('aestow_admin_key'); });
+}
+</script>
+</body>
+</html>
